@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국사 암기 게임 · 대한민국의 발전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#F3ECDC;--bg2:#E8DEC8;--paper:#FAF6EB;--ink:#2A2118;--ink2:#5E5243;--ink3:#8A7D68;--line:#DACCAF;
+  --red:#9E3A2B;--red-d:#852E21;--red-t:#F1DDD2;--on-red:#fff;--indigo:#2F4A6B;--on-ind:#fff;--gold:#A67C2E;--green:#4A7A5A;--on-grn:#fff;
+  --ok-bg:#E0EADA;--bad-bg:#F3DCD4;--c1:#9E3A2B;--c2:#2F4A6B;--c3:#A67C2E;--c0:#8A7D68;
+  --shadow:0 1px 0 rgba(50,35,15,.05),0 10px 26px -14px rgba(70,45,20,.30);
+  --serif:'Noto Serif KR','Nanum Myeongjo','Batang',serif;--sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+:root[data-theme=dark]{
+  --bg:#14110D;--bg2:#221D16;--paper:#1C1813;--ink:#F0E8D8;--ink2:#BDB09A;--ink3:#8F8370;--line:#342D23;
+  --red:#C8604C;--red-d:#D97562;--red-t:#2E1C16;--on-red:#fff;--indigo:#7FA3CF;--on-ind:#0E1824;--gold:#D0A850;--green:#6FAF86;--on-grn:#0C1F14;
+  --ok-bg:#17261C;--bad-bg:#2E1A16;--c1:#D3705C;--c2:#7FA3CF;--c3:#D0A850;--c0:#8F8370;
+  --shadow:0 10px 26px -14px rgba(0,0,0,.8);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#14110D;--bg2:#221D16;--paper:#1C1813;--ink:#F0E8D8;--ink2:#BDB09A;--ink3:#8F8370;--line:#342D23;
+  --red:#C8604C;--red-d:#D97562;--red-t:#2E1C16;--on-red:#fff;--indigo:#7FA3CF;--on-ind:#0E1824;--gold:#D0A850;--green:#6FAF86;--on-grn:#0C1F14;
+  --ok-bg:#17261C;--bad-bg:#2E1A16;--c1:#D3705C;--c2:#7FA3CF;--c3:#D0A850;--c0:#8F8370;
+  --shadow:0 10px 26px -14px rgba(0,0,0,.8);}}
+html{background:var(--bg)}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;letter-spacing:-.2px;min-height:100vh;
+  background-image:radial-gradient(circle at 20% 0,rgba(158,58,43,.08),transparent 40%),radial-gradient(circle at 100% 30%,rgba(47,74,107,.09),transparent 40%)}
+body.noscroll{overflow:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;font-size:inherit}
+input,select{font-family:inherit;font-size:16px;color:var(--ink)}
+.hidden{display:none!important}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.5px;line-height:1.35}
+
+/* ---------- shell ---------- */
+.app{display:block}
+.rail{display:none}
+.stage{max-width:940px;margin:0 auto;padding:0 16px 110px}
+.mtop{display:flex;align-items:center;gap:10px;padding:14px 0 6px;position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 70%,transparent)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand b{font-family:var(--serif);font-size:17px;display:block;line-height:1.2}
+.brand small{color:var(--ink3);font-size:11px}
+.seal{width:38px;height:38px;border-radius:9px;background:var(--red);color:var(--on-red);display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:21px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),0 6px 14px -6px var(--red)}
+.mtop .sp{flex:1}
+.seal{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pgbox{margin-top:10px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
+.pgbox .row{flex-wrap:nowrap}
+.pgbox .sel{flex:1;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.chips button.on{background:var(--indigo);color:var(--on-ind);border-color:var(--indigo)}
+.pgbox small{display:block;color:var(--ink3);font-size:12px;margin-top:8px;line-height:1.5}
+.pgn{display:block;color:var(--ink3);font-size:11.5px;margin-top:6px}
+
+/* ---------- 네온 사이버펑크 스킨 (특수 모드 전용) ---------- */
+:root[data-cyber="1"]:not(.x){
+  --bg:#07040f;--bg2:#160a29;--paper:#0e0720;--ink:#f6ecff;--ink2:#cdbcf2;--ink3:#8f80bb;--line:#3b1d63;
+  --red:#ff2bd6;--red-d:#ff63e3;--red-t:#2b0a31;--on-red:#16001d;--indigo:#18ffc9;--on-ind:#021b15;--gold:#ffe14d;--green:#18ffc9;--on-grn:#021b15;
+  --ok-bg:#062d27;--bad-bg:#340a2e;--c1:#ff2bd6;--c2:#18ffc9;--c3:#b88cff;--c0:#8f80bb;
+  --shadow:0 0 0 1px rgba(255,43,214,.28),0 0 26px -8px rgba(255,43,214,.55);
+}
+:root[data-cyber="1"] body{
+  background-image:linear-gradient(rgba(255,43,214,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(24,255,201,.06) 1px,transparent 1px),radial-gradient(circle at 15% 0,rgba(255,43,214,.22),transparent 45%),radial-gradient(circle at 100% 35%,rgba(24,255,201,.18),transparent 45%);
+  background-size:38px 38px,38px 38px,auto,auto;background-attachment:fixed}
+:root[data-cyber="1"] body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:200;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.22) 1px,transparent 1px,transparent 3px);mix-blend-mode:multiply;opacity:.55}
+:root[data-cyber="1"] h1,:root[data-cyber="1"] h2,:root[data-cyber="1"] h3,:root[data-cyber="1"] .brand b{text-shadow:0 0 10px rgba(255,43,214,.75),0 0 26px rgba(24,255,201,.35)}
+:root[data-cyber="1"] .seal{background:linear-gradient(135deg,#ff2bd6,#18ffc9);box-shadow:0 0 18px #ff2bd6,0 0 34px rgba(24,255,201,.6);color:#16001d}
+:root[data-cyber="1"] .card,:root[data-cyber="1"] .grp,:root[data-cyber="1"] .stat,:root[data-cyber="1"] .cta,:root[data-cyber="1"] .tc,:root[data-cyber="1"] .mbox{border-color:rgba(255,43,214,.45)}
+:root[data-cyber="1"] .kw{border-color:rgba(24,255,201,.3);border-left-color:var(--c0)}
+:root[data-cyber="1"] .kw.c1{border-left-color:#ff2bd6;box-shadow:-6px 0 14px -8px #ff2bd6}
+:root[data-cyber="1"] .kw.c2{border-left-color:#18ffc9;box-shadow:-6px 0 14px -8px #18ffc9}
+:root[data-cyber="1"] .kw.c3{border-left-color:#b88cff;box-shadow:-6px 0 14px -8px #b88cff}
+:root[data-cyber="1"] .btn{border-color:rgba(24,255,201,.5)}
+:root[data-cyber="1"] .btn:hover{box-shadow:0 0 14px rgba(24,255,201,.6);border-color:#18ffc9}
+:root[data-cyber="1"] .btn.pri{background:linear-gradient(135deg,#ff2bd6,#c21bff);border-color:#ff63e3;box-shadow:0 0 18px rgba(255,43,214,.75),inset 0 0 8px rgba(255,255,255,.25);text-shadow:none}
+:root[data-cyber="1"] .btn.ind{background:#18ffc9;color:#021b15;box-shadow:0 0 18px rgba(24,255,201,.7)}
+:root[data-cyber="1"] .cta.hot{background:linear-gradient(135deg,#ff2bd6,#8f2bff);box-shadow:0 0 24px rgba(255,43,214,.7)}
+:root[data-cyber="1"] .cta:hover,:root[data-cyber="1"] .tc:hover{border-color:#18ffc9;box-shadow:0 0 16px rgba(24,255,201,.5)}
+:root[data-cyber="1"] .tc.on{border-color:#ff2bd6;box-shadow:0 0 0 2px rgba(255,43,214,.4),0 0 22px rgba(255,43,214,.55)}
+:root[data-cyber="1"] .bar i{background:linear-gradient(90deg,#ff2bd6,#18ffc9);box-shadow:0 0 10px #ff2bd6}
+:root[data-cyber="1"] .bar{box-shadow:inset 0 0 0 1px rgba(255,43,214,.3)}
+:root[data-cyber="1"] .dock{border-top:1px solid #ff2bd6;box-shadow:0 -6px 26px -6px rgba(255,43,214,.7)}
+:root[data-cyber="1"] .dock button.on::before{background:#18ffc9;box-shadow:0 0 12px #18ffc9}
+:root[data-cyber="1"] .dock button.on,:root[data-cyber="1"] .rail nav button.on{color:#18ffc9;text-shadow:0 0 10px rgba(24,255,201,.8)}
+:root[data-cyber="1"] .rail{border-right-color:rgba(255,43,214,.5)}
+:root[data-cyber="1"] .seg button.on{color:#ff63e3;box-shadow:0 0 10px rgba(255,43,214,.55)}
+:root[data-cyber="1"] .tag{text-shadow:none;color:#12001a}
+:root[data-cyber="1"] .opt:hover:not(:disabled){border-color:#18ffc9;box-shadow:0 0 14px rgba(24,255,201,.5)}
+:root[data-cyber="1"] .opt.correct{box-shadow:0 0 16px rgba(24,255,201,.6)}
+:root[data-cyber="1"] .opt.wrong{box-shadow:0 0 16px rgba(255,43,214,.7)}
+:root[data-cyber="1"] .qstem{border-left-color:#ff2bd6;box-shadow:var(--shadow)}
+:root[data-cyber="1"] .mask{background:#ff2bd6;color:#ff2bd6;box-shadow:0 0 8px #ff2bd6}
+:root[data-cyber="1"] .mc{background:linear-gradient(135deg,#1a0a3a,#2b0a45);border-color:#ff2bd6;box-shadow:0 0 12px rgba(255,43,214,.45)}
+:root[data-cyber="1"] .mc.up{background:var(--paper);border-color:#18ffc9;box-shadow:0 0 14px rgba(24,255,201,.6)}
+:root[data-cyber="1"] .mc.done{box-shadow:0 0 14px rgba(24,255,201,.5)}
+:root[data-cyber="1"] .stamp{border-color:#ff2bd6;color:#ff2bd6;text-shadow:0 0 12px #ff2bd6;box-shadow:0 0 20px rgba(255,43,214,.6),inset 0 0 14px rgba(255,43,214,.4)}
+:root[data-cyber="1"] .ring svg circle:last-child{filter:drop-shadow(0 0 6px #ff2bd6)}
+:root[data-cyber="1"] .spot .f{background:linear-gradient(135deg,#18ffc9,#12b6e8);box-shadow:0 0 22px rgba(24,255,201,.6)}
+:root[data-cyber="1"] .chip-lv,:root[data-cyber="1"] .pill{border-color:rgba(24,255,201,.5)}
+:root[data-cyber="1"] .pill.fire{color:#ff63e3;text-shadow:0 0 8px rgba(255,43,214,.7)}
+:root[data-cyber="1"] .chips button.on{box-shadow:0 0 12px rgba(24,255,201,.7)}
+:root[data-cyber="1"] .dvp{border-color:#18ffc9;box-shadow:0 0 20px -6px #18ffc9}
+:root[data-cyber="1"] .inp:focus,:root[data-cyber="1"] .sel:focus{border-color:#18ffc9;box-shadow:0 0 0 3px rgba(24,255,201,.3)}
+:root[data-cyber="1"] .toast{background:#ff2bd6;color:#16001d;box-shadow:0 0 22px #ff2bd6}
+:root[data-cyber="1"] .modal{background:rgba(5,0,14,.72)}
+@media(prefers-reduced-motion:no-preference){:root[data-cyber="1"] .seal{animation:neon 2.4s ease-in-out infinite alternate}}
+@keyframes neon{from{box-shadow:0 0 12px #ff2bd6,0 0 22px rgba(24,255,201,.4)}to{box-shadow:0 0 22px #ff2bd6,0 0 44px rgba(24,255,201,.8)}}
+
+/* ---------- 도전과제·프로필 ---------- */
+.atoast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-160%);z-index:95;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:16px;font-size:13.5px;line-height:1.5;opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+.atoast.show{opacity:1;transform:translate(-50%,0)}
+.atoast b{display:block;font-family:var(--serif)}.atoast small{display:block;opacity:.85}
+.profc{display:flex;gap:16px;align-items:center}
+.avatar{width:64px;height:64px;flex:none;border-radius:16px;background:var(--red);color:var(--on-red);display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:34px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),0 8px 18px -8px var(--red)}
+.ptitle{font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.3}
+.ptitle.none{color:var(--ink3);font-weight:500}
+.ach{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--paper);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}
+.ach:not(.un){opacity:.8}
+.ach.un{border-color:var(--gold)}
+.ach .ah{display:flex;gap:8px;align-items:center}.ach .ah b{font-family:var(--serif);font-size:15.5px;flex:1}
+.ach p{font-size:13.5px;color:var(--ink2)}
+.ach .am{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);flex-wrap:wrap}
+.ach .am .grow{flex:1}
+.pill.ttl{background:var(--gold);color:#2A2118}
+:root[data-cyber="1"] .atoast{background:#18ffc9;color:#021b15;box-shadow:0 0 24px #18ffc9}
+:root[data-cyber="1"] .avatar{background:linear-gradient(135deg,#ff2bd6,#18ffc9);color:#16001d;box-shadow:0 0 18px #ff2bd6}
+:root[data-cyber="1"] .ach.un{border-color:#ffe14d;box-shadow:0 0 16px -4px rgba(255,225,77,.6)}
+.dvp{border:1.5px dashed var(--indigo);margin-bottom:14px;display:grid;gap:4px}
+.dvp .row .inp{padding:8px 10px}
+.chip-lv{font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;font-size:16px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--paper);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px -18px rgba(0,0,0,.4)}
+.dock button,.rail nav button{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;padding:7px 2px;border-radius:12px;font-size:11px;font-weight:700;color:var(--ink3);position:relative}
+.dock button.on{color:var(--red)}
+.dock button.on::before{content:'';position:absolute;top:-7px;width:26px;height:3px;border-radius:3px;background:var(--red)}
+svg.ic{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--red);color:var(--on-red);font-size:10px;display:grid;place-items:center;padding:0 4px}
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:250px 1fr;max-width:1240px;margin:0 auto}
+  .rail{display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;padding:26px 18px;border-right:1px solid var(--line)}
+  .rail nav{display:flex;flex-direction:column;gap:4px}
+  .rail nav button{flex-direction:row;gap:12px;padding:12px 14px;font-size:14.5px;justify-content:flex-start}
+  .rail nav button.on{background:var(--paper);color:var(--red);box-shadow:var(--shadow);border:1px solid var(--line)}
+  .rail .badge{position:static;margin-left:auto}
+  .dock,.mtop .brand,.mtop .chip-lv{display:none}
+  .stage{padding:0 34px 60px;width:100%}
+  .mtop{position:static;background:none;padding-top:22px}
+}
+.levelcard{margin-top:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.levelcard b{font-family:var(--serif);font-size:15px}
+.levelcard small{display:block;color:var(--ink3);font-size:11.5px;margin:2px 0 8px}
+.themebtn{font-size:12px;color:var(--ink3);padding:8px;text-align:left}
+.bar{height:7px;border-radius:7px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:7px;transition:width .4s}
+
+/* ---------- common ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.vh{margin:14px 0 18px}
+.vh h1{font-size:26px}
+.vh p{color:var(--ink2);font-size:14px;margin-top:4px}
+.sec{font-family:var(--serif);font-size:17px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+.sec small{font-family:var(--sans);font-size:12px;color:var(--ink3);font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:13px;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--paper);transition:.15s}
+.btn:hover{border-color:var(--red)}
+.btn.pri{background:var(--red);color:var(--on-red);border-color:var(--red);box-shadow:0 8px 18px -10px var(--red)}
+.btn.pri:hover{background:var(--red-d)}
+.btn.ind{background:var(--indigo);color:var(--on-ind);border-color:var(--indigo)}
+.btn.ghost{background:none}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.sel{appearance:none;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238F8472' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:12px;padding:11px 34px 11px 13px;font-weight:500;max-width:100%}
+.inp{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 14px;width:100%;outline:none}
+.inp:focus,.sel:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(47,74,107,.22)}
+.seg{display:inline-flex;background:var(--bg2);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{padding:8px 13px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.seg button.on{background:var(--paper);color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.18);background:var(--c0)}
+.tag.c1{background:var(--c1)}.tag.c2{background:var(--c2)}.tag.c3{background:var(--c3)}
+.tag.re{background:var(--gold)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--red)}
+.empty{text-align:center;color:var(--ink3);padding:40px 10px}
+.empty b{display:block;font-family:var(--serif);font-size:18px;color:var(--ink2);margin-bottom:4px}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr}
+.grid3{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}}
+.pips{display:inline-flex;gap:3px}.pips i{width:7px;height:7px;border-radius:50%;background:var(--line)}.pips i.f{background:var(--green)}
+
+/* ---------- home ---------- */
+.hero{display:grid;gap:16px;background:linear-gradient(135deg,var(--paper),var(--bg2));position:relative;overflow:hidden}
+.hero::after{content:'史';position:absolute;right:-8px;top:-34px;font-family:var(--serif);font-weight:800;font-size:170px;color:var(--red);opacity:.07;pointer-events:none}
+.hero h1{font-size:24px}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--bg2);color:var(--ink2)}
+.pill.fire{background:var(--red-t);color:var(--red)}
+.ringwrap{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring .c b{font-family:var(--serif);font-size:22px}.ring .c small{font-size:11px;color:var(--ink3)}
+.cta{display:flex;gap:12px;align-items:center;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);transition:.15s;width:100%}
+.cta:hover{transform:translateY(-2px);border-color:var(--red)}
+.cta b{display:block;font-family:var(--serif);font-size:16px}
+.cta small{color:var(--ink3);font-size:12.5px}
+.cta.hot{background:var(--red);color:var(--on-red);border-color:var(--red)}
+.cta.hot small{color:inherit;opacity:.85}
+.stats4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.stats4{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.stat b{font-family:var(--serif);font-size:24px;display:block;line-height:1.2}.stat small{color:var(--ink3);font-size:12px}
+.urow{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.urow:last-child{border:0}
+.urow .n{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;font-family:var(--serif)}
+.urow b{font-size:14.5px}.urow small{color:var(--ink3);font-size:12px;grid-column:2}
+.urow .bar{grid-column:2}
+.urow .pc{font-weight:700;font-size:14px;grid-row:1/3;grid-column:3}
+.spot{cursor:pointer;perspective:900px}
+.spot .in{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:130px}
+.spot.flip .in{transform:rotateY(180deg)}
+.spot .f,.spot .b{position:absolute;inset:0;backface-visibility:hidden;padding:18px;border-radius:16px;display:flex;flex-direction:column;justify-content:center}
+.spot .f{background:var(--indigo);color:var(--on-ind);text-align:center;align-items:center}
+.spot .f b{font-family:var(--serif);font-size:22px}.spot .f small{opacity:.8;font-size:12px;margin-top:4px}
+.spot .b{background:var(--paper);border:1px solid var(--line);transform:rotateY(180deg);font-size:14px;overflow:auto}
+
+/* ---------- study ---------- */
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.grp{margin-bottom:14px;border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden;box-shadow:var(--shadow)}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-family:var(--serif);font-weight:800;font-size:16px;user-select:none}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary .tag{font-family:var(--sans);font-size:13px;padding:3px 12px}
+.grp>summary small{font-family:var(--sans);font-weight:400;color:var(--ink3);font-size:12px}
+.grp>summary::after{content:'＋';margin-left:auto;color:var(--ink3)}
+.grp[open]>summary::after{content:'－'}
+.grp .body{padding:0 12px 12px;display:grid;gap:10px}
+@media(min-width:700px){.grp .body{grid-template-columns:1fr 1fr}}
+.kw{border:1px solid var(--line);border-left:4px solid var(--c0);border-radius:12px;padding:13px 14px;background:var(--bg);position:relative}
+.kw.c1{border-left-color:var(--c1)}.kw.c2{border-left-color:var(--c2)}.kw.c3{border-left-color:var(--c3)}
+.kw .h{display:flex;gap:8px;align-items:flex-start}
+.kw h4{font-family:var(--serif);font-size:16.5px;flex:1;line-height:1.4}
+.kw p{font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.7}
+.kw .star{font-size:19px;color:var(--ink3);line-height:1;padding:2px}.kw .star.on{color:var(--gold)}
+.kw .pips{margin-top:8px}
+.cov-d .kw:not(.rv) p{filter:blur(7px);user-select:none}
+.cov-t .kw:not(.rv) h4{filter:blur(8px);user-select:none}
+.cov-d .kw:not(.rv),.cov-t .kw:not(.rv){cursor:pointer}
+.fcwrap{max-width:560px;margin:0 auto}
+.fc{perspective:1200px;margin:16px 0}
+.fc .in{position:relative;min-height:330px;transition:transform .55s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow);overflow:auto}
+.fc .front{background:var(--paper)}
+.fc .back{background:var(--bg2);transform:rotateY(180deg);align-items:flex-start;text-align:left}
+.fc .face h2{font-size:26px}
+.fc .face p{font-size:16px;line-height:1.85}
+.fc .face small{color:var(--ink3);margin-top:12px;font-size:12px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rate button{padding:13px 4px;border-radius:13px;font-weight:700;border:1px solid var(--line);background:var(--paper)}
+.rate .a{color:var(--red)}.rate .b{color:var(--gold)}.rate .c{color:var(--green)}
+.tline{position:relative;padding-left:20px;margin-left:8px;border-left:2px solid var(--line)}
+.ev{position:relative;padding:8px 0 8px 18px;display:flex;gap:12px;align-items:baseline;cursor:default}
+.ev::before{content:'';position:absolute;left:-27px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--c2);border:3px solid var(--bg)}
+.ev .dt{flex:none;width:112px;font-family:var(--serif);font-weight:800;font-size:14px;color:var(--ink)}
+.ev .nm{font-size:14.5px}
+.cov-y .ev:not(.rv) .dt{filter:blur(6px);cursor:pointer}
+
+/* ---------- lobby ---------- */
+.tcat{font-size:12.5px;font-weight:700;color:var(--ink3);margin:20px 0 8px;letter-spacing:.5px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:700px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+.tc{display:flex;flex-direction:column;gap:3px;text-align:left;padding:13px;border-radius:15px;border:1.5px solid var(--line);background:var(--paper);transition:.15s;min-height:92px}
+.tc:hover{border-color:var(--ink3)}
+.tc.on{border-color:var(--red);background:var(--red-t);box-shadow:0 0 0 3px rgba(158,58,43,.18)}
+.tc .e{font-size:20px}.tc b{font-size:14.5px;line-height:1.3}.tc small{color:var(--ink3);font-size:12px;line-height:1.35}
+.startbar{position:sticky;bottom:78px;z-index:15;margin-top:18px}
+@media(min-width:900px){.startbar{bottom:16px}}
+.startbar .btn{width:100%;padding:16px;font-size:17px;font-family:var(--serif)}
+.last{font-size:13px;color:var(--ink2);margin-bottom:12px}
+.gcard{display:flex;flex-direction:column;gap:12px}
+.gcard .top{display:flex;gap:12px;align-items:center}
+.gcard h3{font-size:18px}.gcard p{color:var(--ink2);font-size:13.5px}
+.best{font-size:12.5px;font-weight:700;color:var(--gold)}
+.lab{font-size:12px;color:var(--ink3);font-weight:700;margin-bottom:5px;display:block}
+
+/* ---------- wrong ---------- */
+.wr{display:grid;gap:10px}
+.wr .kw p{display:block}
+.wr .meta{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap;font-size:12px;color:var(--ink3)}
+
+/* ---------- play ---------- */
+.play{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.ptop{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 10px;max-width:760px;width:100%;margin:0 auto}
+.ptop .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:15px}
+.ptop .track{flex:1}
+.ptop .hud{font-weight:700;font-size:13px;white-space:nowrap;display:flex;gap:10px;align-items:center}
+.tbar{height:4px;background:var(--bg2);max-width:760px;width:calc(100% - 32px);margin:0 auto;border-radius:4px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--indigo);transition:width .1s linear}
+.tbar i.low{background:var(--red)}
+.pbody{flex:1;overflow:auto;padding:10px 16px 20px;max-width:760px;width:100%;margin:0 auto}
+.pfoot{max-width:760px;width:100%;margin:0 auto;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.qt{font-size:12px;color:var(--ink3);font-weight:700}
+.qprompt{font-size:20px;margin-bottom:12px}
+.qstem{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:6px 14px 14px 6px;padding:16px 18px;font-size:16.5px;line-height:1.85;margin-bottom:16px;box-shadow:var(--shadow)}
+.qstem .lb{display:block;font-family:var(--serif);font-weight:800;margin-bottom:4px;color:var(--red)}
+.mask{display:inline-block;background:var(--ink);color:var(--ink);border-radius:4px;padding:0 6px;letter-spacing:2px;margin:0 2px;font-size:.9em}
+.blank{display:inline-block;min-width:68px;height:1.25em;border-bottom:2.5px solid var(--red);margin:0 3px;vertical-align:-3px;background:var(--red-t);border-radius:3px 3px 0 0}
+.blank.rv{border-color:var(--green);background:var(--ok-bg);color:var(--green);font-weight:700;padding:0 6px;min-width:0}
+.cho{font-family:var(--serif);font-weight:800;font-size:30px;letter-spacing:6px;text-align:center;color:var(--indigo);margin:2px 0 14px;word-break:keep-all}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-size:15.5px;line-height:1.5;transition:.12s}
+.opt i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.opt:hover:not(:disabled){border-color:var(--indigo);transform:translateX(2px)}
+.opt.correct{border-color:var(--green);background:var(--ok-bg)}
+.opt.correct i{background:var(--green);color:var(--on-grn)}
+.opt.wrong{border-color:var(--red);background:var(--bad-bg);animation:shake .3s}
+.opt.wrong i{background:var(--red);color:var(--on-red)}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.oxrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ox{padding:26px 10px;border-radius:20px;font-family:var(--serif);font-weight:800;font-size:54px;line-height:1;border:2px solid var(--line);background:var(--paper);display:flex;flex-direction:column;align-items:center;gap:8px}
+.ox small{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink3)}
+.ox.o{color:var(--indigo)}.ox.x{color:var(--red)}
+.ox:hover:not(:disabled){transform:translateY(-3px)}
+.ox.correct{background:var(--ok-bg);border-color:var(--green)}
+.ox.wrong{background:var(--bad-bg);border-color:var(--red)}
+.ansrow{display:flex;gap:8px}
+.ansrow .inp{font-size:18px;padding:14px}
+.ansrow .btn{flex:none;white-space:nowrap}
+.hintline{font-size:13px;color:var(--ink3);margin-top:8px;min-height:20px}
+.ord{display:grid;gap:9px;margin-bottom:12px}
+.ord button{display:flex;gap:12px;align-items:center;text-align:left;padding:13px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-size:15px}
+.ord button .no{flex:none;width:28px;height:28px;border-radius:50%;border:2px dashed var(--ink3);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--ink3)}
+.ord button.sel{border-color:var(--indigo);background:var(--bg2)}
+.ord button.sel .no{border:0;background:var(--indigo);color:var(--on-ind)}
+.ord button .dt{margin-left:auto;font-size:12px;color:var(--green);font-weight:700;white-space:nowrap}
+.ord button.good{border-color:var(--green);background:var(--ok-bg)}.ord button.bad{border-color:var(--red);background:var(--bad-bg)}
+.evbig{font-family:var(--serif);font-size:21px;font-weight:800;text-align:center;line-height:1.5;padding:8px 0}
+.fb{border-radius:16px;padding:14px 16px;margin-bottom:10px;animation:up .25s}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+.fb.ok{background:var(--ok-bg);border:1px solid var(--green)}.fb.bad{background:var(--bad-bg);border:1px solid var(--red)}
+.fb .v{font-family:var(--serif);font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center}
+.fb.ok .v{color:var(--green)}.fb.bad .v{color:var(--red)}
+.fb .ans{font-size:14px;margin-top:3px;font-weight:700}
+.fb .ex{font-size:13.5px;color:var(--ink2);margin-top:8px;line-height:1.7;max-height:17vh;overflow:auto}
+.fb .ex small{display:block;color:var(--ink3);margin-top:4px}
+.fbtn{display:flex;gap:8px}
+.fbtn .btn{flex:1}
+
+/* match */
+.mgrid{display:grid;gap:9px;grid-template-columns:repeat(3,1fr)}
+.mgrid.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:560px){.mgrid.c4{grid-template-columns:repeat(3,1fr)}}
+.mc{min-height:92px;border-radius:14px;border:1.5px solid var(--line);background:var(--indigo);color:var(--on-ind);font-size:12.5px;line-height:1.4;padding:8px;display:grid;place-items:center;text-align:center;font-weight:500;transition:.2s;position:relative;word-break:keep-all}
+.mc::before{content:'史';position:absolute;font-family:var(--serif);font-weight:800;font-size:34px;opacity:.25}
+.mc span{display:none}
+.mc.up{background:var(--paper);color:var(--ink);border-color:var(--indigo)}
+.mc.up::before{display:none}.mc.up span{display:block}
+.mc.k.up{font-family:var(--serif);font-weight:800;font-size:14.5px}
+.mc.done{background:var(--ok-bg);border-color:var(--green);color:var(--ink);opacity:.9}
+.mc.done::before{display:none}.mc.done span{display:block}
+.mc.bad{animation:shake .3s;border-color:var(--red)}
+
+/* modal / toast */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(10,6,2,.55);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.mbox{background:var(--paper);border-radius:22px;border:1px solid var(--line);padding:22px;max-width:460px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:up .25s}
+.mbox h2{font-size:21px;margin-bottom:8px;text-align:center}
+.stamp{width:92px;height:92px;margin:4px auto 10px;border:4px double var(--red);color:var(--red);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:38px;transform:rotate(-8deg)}
+.res3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.res3 div{background:var(--bg2);border-radius:12px;padding:10px 4px;text-align:center}
+.res3 b{font-family:var(--serif);font-size:20px;display:block}.res3 small{font-size:11.5px;color:var(--ink3)}
+.wlist{max-height:170px;overflow:auto;margin:8px 0 14px;border:1px solid var(--line);border-radius:12px}
+.wlist div{padding:8px 12px;font-size:13.5px;border-bottom:1px solid var(--line)}.wlist div:last-child{border:0}
+.mbtns{display:grid;gap:8px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><div class="seal">史</div><div><b>한국사 암기 게임</b><small>대한민국의 발전 · 74~111쪽</small></div></div>
+    <nav id="railNav"></nav>
+    <div class="levelcard" id="railLv"></div>
+    <button class="themebtn" data-act="theme">◐ 라이트 / 다크 전환</button>
+  </aside>
+  <div class="stage">
+    <header class="mtop">
+      <div class="brand"><div class="seal">史</div><div><b>한국사 암기 게임</b><small>대한민국의 발전</small></div></div>
+      <div class="sp"></div>
+      <span class="chip-lv" id="topLv"></span>
+      <button class="iconbtn" data-act="theme" aria-label="테마 전환">◐</button>
+    </header>
+    <main id="main"></main>
+  </div>
+</div>
+<nav class="dock" id="dock"></nav>
+<div id="play" class="play hidden"></div>
+<div id="modal" class="modal hidden"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   데이터 (교재 74~117쪽 키워드 파일에서 변환: [분류, 교재 구간, 키워드, 설명])
+   분류 1=인물 2=사건 3=단체 (인물·단체가 아닌 법·조약·정책·개념은 사건으로 둠). 교재 구간 번호는 쪽수 표시와 비슷한 키워드 찾기에만 씀
+   ============================================================ */
+const RAW=[[2,0,"8·15 광복(1945.8.15)","일제가 무조건 항복을 선언하며 한국이 광복을 맞음. 한국인의 끈질긴 독립운동의 결과이지만 연합국의 승리로 얻은 결과이기도 해서, 정부 수립 과정에서 미국과 소련의 영향을 받을 수밖에 없었음."],[2,0,"광복(光復)","'빛을 다시 찾음'. 일제에 빼앗겼던 국권을 되찾았다는 뜻."],[1,0,"여운형","광복 직후 조선 건국 동맹을 중심으로 좌우익을 아울러 조선 건국 준비 위원회를 조직한 인물. 김규식과 좌우 합작 위원회를 구성했으나 1947.7 암살되어 좌우 합작 운동이 중단됨."],[3,0,"조선 건국 준비 위원회(건준)","전국에 지부와 치안대를 조직해 식량·생활필수품 확보 등 사회 안정에 힘쓴 단체. 미군·소련군과 협상하려고 조선 인민 공화국 수립을 선포하고 지부를 인민 위원회로 전환함. 좌익이 주도권을 잡자 일부 우익 세력이 탈퇴함."],[3,0,"조선 인민 공화국","건준이 선포한 정부 형태. 미군정은 인정하지 않았음."],[3,0,"한국 민주당(한민당)","건준에 비판적이던 우익 세력이 송진우 등을 중심으로 조직한 정당."],[1,0,"이승만","미국에서 귀국해 독립 촉성 중앙 협의회를 결성하며 우익의 중심이 됨. 정읍 발언(1946.6)으로 남한만의 임시 정부 수립을 주장했고, 제헌 국회에서 초대 대통령으로 선출되어 1948.8.15 정부 수립을 선포함."],[1,0,"김구","대한민국 임시 정부 요인들과 함께 개인 자격으로 귀국, 한국 독립당을 중심으로 활동. 단독 정부에 반대해 1948.4 김규식과 38도선을 넘어 평양 남북 협상에 참여함."],[2,0,"38도선 설정","1945년 8월 소련이 대일전에 참전해 한반도 북부를 빠르게 장악하자, 미국이 소련의 남하를 막으려고 38도선을 기준으로 일본군 무장 해제 지역을 나누자고 제안, 소련이 수용함. 38도선 이남은 미군, 이북은 소련군이 관할."],[3,0,"미군정(1945.9~)","38도선 이남에서 직접 통치. 기존 조선 총독부 체제와 법령을 대부분 유지. 미군정만이 유일한 정부라며 대한민국 임시 정부·조선 인민 공화국 등을 인정하지 않음."],[3,0,"소련군(북한)","각 지역의 인민 위원회에 행정권을 넘기는 간접 통치. 소련에 우호적인 정부 수립을 위해 공산주의자(김일성 등)를 지원."],[2,0,"미국·소련의 38도선 이남/이북 통치 방식 비교","미국=직접 통치, 소련=간접 통치. 두 나라 모두 자국에 우호적인 정부를 세우려는 목적이 있었음."],[2,1,"모스크바 3국 외상 회의(1945.12)","미국·영국·소련 외무 장관이 모여 전후 문제를 논의. 한반도에 민주주의 임시 정부 수립, 미·소 공동 위원회 설치, 최대 5년간 신탁 통치 실시를 결정."],[2,1,"신탁 통치","자치 능력이 없다고 판단되는 지역을 유엔의 위임을 받은 국가가 일정 기간 대신 통치하는 제도."],[2,1,"모스크바 결정 4개 요지","① 민주주의 임시 정부 창설 ② 임시 정부 조직을 돕기 위한 미·소 공동 위원회 설치 ③ 미·소·영·중 4개국이 최대 5년간 신탁 통치 협정 작성 ④ 2주 안에 미·소 군정 대표 회의 소집."],[2,1,"신탁 통치 보도 왜곡","미국은 즉시 독립 주장, 소련은 신탁 통치 주장이라는 보도가 국내에 퍼졌으나 사실과 달랐음(미국이 신탁 통치 안을, 소련이 임시 정부 수립을 먼저 주장). 신탁 통치만 부각되어 국민 반발이 커짐."],[2,1,"찬탁/반탁 갈등","김구·이승만 등 우익은 반탁 운동(신탁 통치 반대), 좌익은 처음 반대하다 모스크바 결정을 총체적으로 지지하는 쪽으로 입장을 바꿈. 여운형 등 중도 세력은 임시 정부 수립을 위해 미·소 공동 위원회에 협조하자고 주장."],[2,1,"제1차 미·소 공동 위원회(1946.3)","서울 덕수궁에서 개최. 임시 정부 수립 협의에 참여할 정당·사회단체의 범위를 두고 대립(소련=모스크바 결정을 지지하는 단체만, 미국=의사 표현의 자유를 내세워 모든 단체 포함 주장)하여 성과 없이 무기 휴회."],[2,1,"미디어 리터러시","매체가 전달하는 정보를 비판적으로 이해·평가하는 능력. 신탁 통치 오보 사례로 강조됨."],[2,1,"제주 4·3 사건(1947.3.1~1954.9.21)","3·1절 기념식 후 발포 사건(6명 사망)에 항의한 관·민 총파업 → 서북 청년회·경찰의 탄압 → 1948.4.3 무장봉기. 이후 단선·단정 반대, 통행금지 구역 설정(해안선 5km 이상), 계엄령 선포, 초토화 작전으로 수많은 민간인이 희생(약 1만 4천 명 확인, 최대 3만 명 추정)."],[2,1,"제주 4·3 사건의 진상 규명 노력","1999.12 제주 4·3 특별법 국회 통과 → 2003.10 진상 조사 보고서 확정, 노무현 대통령 공식 사과 → 2014.3 희생자 추념일 국가 기념일 지정 → 2021.12 특별법 개정(집단 희생자 보상)."],[2,1,"제주 4·3 평화 공원·4·3 평화기념관(백비)","희생자를 추모하고 사건을 기억하는 공간. '백비'는 아직 이름을 새기지 못한 비석이라는 뜻."],[2,2,"정읍 발언(1946.6.3)","이승만이 남한만이라도 임시 정부(단독 정부)를 세워야 한다고 주장한 발언."],[2,2,"좌우 합작 운동","단독 정부 수립에 반대하고 통일 정부를 세우려 한 중도 세력의 운동. 여운형·김규식 등이 좌우 합작 위원회(1946.7)를 구성, 미군정도 지원. 김구·이승만·한민당(우익)과 박헌영(좌익)은 참여하지 않음."],[2,2,"좌우 합작 7원칙(1946.10)","3상 회의 결정에 따라 임시 정부 수립, 미·소 공동 위원회 재개 요청, 토지의 유상 매입·무상 분배, 친일 반민족 행위자 처벌 등을 담은 합의안. 한민당은 유상 매입·유상 분배 주장으로, 좌익은 무상 몰수·무상 분배 주장으로 반대."],[2,2,"좌우 합작 운동 중단","트루먼 독트린 등 냉전 심화로 미군정이 지지를 철회하고 1947.7 여운형이 암살되며 중단."],[2,2,"제2차 미·소 공동 위원회(1947.5)","성과 없이 끝나자 미국이 한반도 문제를 유엔 총회에 넘김."],[2,2,"유엔 총회 결의","인구 비례에 따른 남북한 총선거 실시 결정. 소련이 유엔 한국 임시 위원단의 38도선 이북 방문을 거부하자 '선거 감시가 가능한 지역(남한)에서만 선거'를 실시하기로 결정."],[2,2,"남북 협상(1948.4)","김구·김규식 등이 단독 선거를 막고 통일 정부를 세우려고 북한 지도부와 평양에서 회담. 남북 공동 성명을 발표했으나 미·소 모두 무시했고, 북한도 독자적 정권 수립을 추진하고 있어 실패."],[2,3,"5·10 총선거(1948.5.10)","유엔 한국 임시 위원단 감시 아래 남한에서 실시. 만 21세 이상 국민에게 보통·평등·직접·비밀 선거 원칙을 적용한 우리 역사 최초의 민주 선거. 김구·김규식 등 남북 협상파와 일부 좌익은 불참."],[3,3,"제헌 국회","5·10 총선거로 구성된 국회. 정원 300석(남한 200석, 북한 100석 배정, 북한 몫은 비워 둠). 제주 2곳은 선거 불능으로 198명 선출."],[2,3,"제헌 헌법(1948.7.17)","대한민국 이름 확정, 3·1 운동으로 수립된 대한민국 임시 정부의 법통 계승, 민주 공화국, 삼권 분립·대통령 중심제 채택, 대통령은 국회에서 간선(임기 4년, 중임 1회 허용)."],[2,3,"대한민국 정부 수립(1948.8.15)","국회에서 이승만 대통령·이시영 부통령 선출 → 정부 수립 선포. 유엔 총회가 '한반도의 유일한 합법 정부'로 승인."],[2,3,"북한 정권 수립","광복 후 조만식 중심 평남 건국 준비 위원회 → 북조선 임시 인민 위원회(1946.2, 김일성 위원장) → 토지 개혁(5정보 초과 토지를 무상 몰수·무상 분배) → 1948.8 최고 인민 회의 대의원 선거 → 1948.9.9 김일성이 수상인 조선 민주주의 인민 공화국 수립 선포."],[2,3,"반공 체제 강화","여수·순천 10·19 사건(1948.10, 제주 4·3 진압 출동을 거부한 여수 주둔 군인의 봉기) → 국가 보안법 제정(1948.12), 국민 보도 연맹 조직 등."],[3,3,"국민 보도 연맹","좌익 전향자를 가입시킨다는 명목으로 만든 관제 단체. 실제로는 아무 상관없는 사람들도 가입시켜, 6·25 전쟁 때 집단 학살당함(2008 노무현 대통령 사과)."],[2,3,"반민족 행위 처벌법(1948.9)","제헌 헌법 101조에 근거해 제정. 친일 반민족 행위자 처벌 규정."],[3,3,"반민족 행위 특별 조사 위원회(반민 특위, 1948.10)","국회 직속으로 설치된 친일파 조사·검거 기구. 이승만 정부가 반공을 우선시하며 방해. 국회 프락치 사건, 반민 특위 사무실 습격 사건 등으로 활동이 위축되고, 법이 개정·폐지(1951)되어 친일파 청산 실패."],[2,3,"농지 개혁법(1949.6 제정, 1950.3 개정 후 시행)","유상 매입·유상 분배 방식. 한 가구당 3정보 소유 상한, 초과분은 정부가 매입. 지주제가 거의 사라지고 농민 대부분이 토지를 소유하게 됨. 그러나 농지 외 토지는 대상에서 제외되고 6·25 전쟁으로 시행이 늦어져 지주들이 토지를 미리 처분하는 한계."],[2,3,"경자유전","'농사짓는 사람이 땅을 소유한다'는 원칙."],[2,3,"지가 증권","농지 개혁 때 정부가 지주에게 토지 대가로 지급한 증서."],[2,3,"귀속 재산","광복 후 미군정이 접수한 일본인 소유 재산(정부 수립 후 한국 정부로 이관)."],[2,3,"화폐로 보는 광복","광복 후 일제 강점기 조선은행권 사용 → 1946년 일제 상징 일부 삭제 → 1949.9 도안을 크게 바꾼 화폐 발행 시작."],[2,4,"북한의 남침 준비","소련·중국의 군사 지원, 중국 내전에 참여했던 조선 의용군 편입으로 군사력 강화. 스탈린이 남침 계획에 동의, 중국도 필요시 참전을 약속."],[2,4,"애치슨 선언(1950.1)","미국 국무 장관 애치슨이 발표한 미국의 태평양 방위선(애치슨 라인)에서 한반도와 타이완을 제외. 북한은 전쟁이 나도 미국이 개입하지 않을 것이라 판단하는 계기가 됨."],[2,4,"6·25 전쟁 발발(1950.6.25)","북한이 38도선을 넘어 기습 남침. 3일 만에 서울 점령, 낙동강 부근까지 진격."],[3,4,"유엔군","국제 평화를 위해 유엔 안전 보장 이사회 결의로 파병된 군대. 미국 중심 16개국이 참전(병력 지원 16개국, 의료 등 포함 63개국이 지원)."],[2,4,"인천 상륙 작전(1950.9)","국군·유엔군이 전세를 역전시킨 작전. 서울 수복 → 38도선 돌파 → 평양 점령 → 압록강까지 진격."],[2,4,"중국군 개입과 1·4 후퇴","중국군 참전으로 국군·유엔군 후퇴, 1951.1.4 서울을 다시 내줌. 이후 서울 재탈환, 38도선 부근에서 교착 상태. 흥남 철수 작전(피란민 구출)도 이 시기."],[2,4,"정전 협상","소련의 제안으로 시작(1951). 포로 송환 방식(유엔군=포로의 자유 의사, 공산군=무조건 본국 송환) 차이로 2년간 지연. 이승만 정부는 정전 반대, 반공 포로 석방."],[2,4,"정전 협정(1953.7.27)","군사 분계선 확정, 비무장 지대(DMZ) 설치(서로 2km씩 후퇴), 포로는 자유 의사 존중 원칙, 나머지 포로는 중립국 송환 위원회에 인계."],[2,4,"한·미 상호 방위 조약(1953)","이승만 정부가 정전 협정을 지키겠다고 발표하며 미국에서 체결을 약속받음. 이를 근거로 미군이 한국에 계속 주둔, 미국이 동아시아에서 영향력 강화."],[2,4,"전쟁의 피해","군인·민간인 수백만 명 사상, 이산가족·전쟁고아 발생, 산업 시설·사회 기반 시설 파괴로 식량 부족."],[2,4,"이산가족","전쟁으로 가족과 헤어진 사람들."],[2,4,"남북 대립 심화","서로 북진 통일·적화 통일을 주장하며 군사력 증강. 적대감을 독재 체제 강화에 이용하여 분단 고착화."],[2,4,"사회 변화","전통적 촌락 공동체와 대가족 중심 공동체 해체, 미국 대중문화 유입, 많은 남성이 전쟁에 끌려가면서 여성이 생계 책임자로 나서 여성의 역할 확대. 일본은 전쟁 물자 수출로 경제 부흥."],[2,4,"집단 학살","국민 보도 연맹원 학살, 서울대학교 병원 사건(입원 환자 학살) 등 전쟁 중 일어난 민간인 학살."],[2,4,"피란민의 삶(91쪽)","국수틀, 아바이순대, 밀면 등 음식 문화, 부산 아미동 비석 문화 마을 등 피란 생활의 흔적. 전쟁고아(영화 「아이들」), 학도 의용군, 시장 여성 등 전쟁 속 다양한 삶을 조명."],[2,5,"거창 양민 학살 사건·국민 방위군 사건","국군이 빨치산 토벌을 명분으로 민간인을 학살하고 은폐하려 한 사건, 국민 방위군 간부가 보급품을 횡령해 수많은 사망자가 발생한 사건. 이승만 정부에 대한 여론 악화."],[2,5,"발췌 개헌(1952)","이승만 정부가 직선제 개헌안을 부결시킨 국회를 압박하기 위해 계엄령 선포, 야당 의원 연행 등 공포 분위기를 조성하고 기립 표결로 통과시킨 개헌. 대통령 선출 방식이 간선제 → 직선제로 변경."],[2,5,"사사오입 개헌(1954)","초대 대통령 중임 제한 철폐를 위해 추진. 재적 203명의 2/3는 135.333…명이나 반올림(사사오입) 논리로 135명이라며 통과 선언한 개헌."],[2,5,"진보당 사건·조봉암","제3대 대통령 선거에서 평화 통일을 주장한 조봉암이 위협적으로 부상하자, 이승만 정부가 진보당을 해체하고 조봉암을 간첩 혐의로 사형(1959). 2011년 대법원 재심에서 무죄."],[2,5,"3대 대통령 선거(1956)","이승만 당선, 무소속 조봉암이 많은 표를 얻음."],[2,5,"국가 보안법(1948 제정, 1958 개정)","반공 체제 강화를 위해 제정(1948)한 뒤, 1958년 개정으로 정부 비판 세력까지 처벌할 수 있도록 범위를 넓힘. 경향신문이 폐간되었고, 이승만 정부는 국민반 등 주민 감시·동원 조직도 활용."],[2,5,"전후 복구","귀속 재산을 민간에 매각, 미국 원조 물자를 분배하며 복구 자금 마련. 정부가 귀속 재산을 특정 기업에 헐값으로 매각하며 정경 유착·독과점 문제 발생."],[2,5,"원조(미국)","공산주의 확산을 막고 한국 경제를 재건하려 밀·사탕수수·면화 등 농산물 중심으로 제공."],[2,5,"삼백 산업","미국 원조 물자(밀가루·설탕·면직물)를 바탕으로 성장한 제분·제당·면방직 산업(이름은 흰 색에서 유래)."],[2,5,"원조 의존의 한계","대량 농산물 도입으로 국내 농산물 가격 폭락·농촌 경제 타격, 1950년대 말 무상 원조가 유상 차관으로 전환되며 원조 의존 경제가 위기."],[2,5,"교육(재건의 원동력)","전쟁 중에도 임시 학교(천막 학교)에서 수업, 초등학교 의무 교육 실시 → 인적 자원이 전후 경제 발전의 밑거름."],[3,5,"북한","김일성이 6·25 전쟁을 거치며 반대 세력을 제거하고 권력 기반 강화. 박헌영·김두봉·김원봉 등 숙청. 스탈린 사후 개인숭배 비판에도 오히려 1인 독재 체제 강화(주체사상 등)."],[2,5,"북한 전후 복구","소련·중국 등 원조, 경제 개발 5개년 계획, 천리마 운동(1956~, 대중의 노동력 동원해 생산성을 높이려는 운동; 초기 효과, 자본·기술 혁신 부재로 한계). 농업 협동 조합, 개인 상공업을 생산 협동조합으로 바꿔 사유 재산 제한."],[2,5,"이산가족 상봉 역사(97쪽)","1983 KBS 이산가족을 찾습니다(유네스코 세계 기록 유산 등재), 1985 첫 남북 이산가족 상봉, 2000 제1차 남북 이산가족 상봉."],[2,6,"3·15 부정 선거(1960)","제4대 정·부통령 선거. 야당 후보 조병옥이 사망해 이승만 당선이 확실해지자, 고령인 이승만 유고 시 부통령 승계를 위해 자유당 이기붕을 부통령에 당선시키려고 부정 선거(3인조·9인조 공개 투표, 4할 사전 투표, 투표함 바꿔치기 등) 자행."],[2,6,"2·28 대구 학생 시위","부정 선거 전 일요 등교 지시에 저항한 대구 고등학생들의 시위(민주 운동의 시초)."],[2,6,"마산 시위","3·15 선거 당일 마산에서 부정 선거 규탄 시위, 경찰 발포. 4.11 김주열 학생의 시신이 최루탄이 박힌 채 발견되며 분노 확산."],[2,6,"4·19 혁명(1960.4.19)","서울 학생·시민이 부정 선거 규탄 시위, 경무대로 행진하자 경찰이 발포. 정부는 비상계엄 선포. 4.25 대학 교수단 시국 선언 → 4.26 이승만 대통령 하야, 미국 망명."],[2,6,"4·19 혁명의 의의","시민의 힘으로 독재 정권을 무너뜨린 민주 혁명, 이후 민주화 운동의 주춧돌. 현행 헌법 전문에도 4·19 민주 이념 계승이 명시."],[3,6,"장면 내각","과도 정부가 양원제 국회와 내각 책임제를 중심으로 헌법 개정(제3차 개헌) → 총선에서 민주당 승리 → 윤보선 대통령, 장면 국무총리. 민주화와 경제 발전, 지방 자치제 실시, 경제 개발 5개년 계획 마련 등을 추진했으나 다양한 요구에 적절히 대응 못하고 민주당 분열."],[2,6,"국가 기록물","4·19 혁명 기록물 2023년 유네스코 세계 기록 유산 등재."],[2,7,"5·16 군사 정변(1961)","박정희 중심 일부 군부 세력이 사회 혼란 수습을 구실로 쿠데타로 권력 장악. 국가 재건 최고 회의 설치, 입법·사법·행정권 장악. 정치 활동 금지·언론 탄압, 중앙정보부 설치, 비밀리에 민주공화당 창당."],[2,7,"제3공화국","군정 후 대통령 중심제, 단원제 국회 헌법(1962 개헌, 4·19 정신 명시) → 1963 박정희 대통령 당선."],[2,7,"한·일 협정(1965)","박정희 정부가 경제 개발 자금 마련을 위해 일본과 국교 정상화. 일제 식민 지배 사죄·배상 없는 굴욕적 협정이라는 반대 속에 6·3 시위(1964) → 계엄령 선포로 진압 → 체결. 김종필·오히라 메모(무상 3억 달러, 유상 2억 달러, 민간 차관 1억 달러 이상)."],[2,7,"한·일 협정 쟁점","1910년 이전 조약의 효력(한국=처음부터 무효, 일본=당시엔 유효), 청구권 문제(개인 청구권 소멸 여부, 일본군 '위안부'·강제 동원 피해)."],[2,7,"베트남 전쟁 파병","미국 요청으로 국군 파병 → 미국의 지지, 경제 개발에 필요한 기술·차관 제공, 건설 사업 참여 등 외화 획득. 한편 많은 희생자와 고엽제 피해, 민간인 희생·라이따이한 문제. 브라운 각서(1966) : 미국이 한국군 현대화 지원 등을 약속."],[2,7,"향토 예비군 창설·학생 군사 교육(교련)","1968년 북한 특수 부대의 청와대 습격(1·21 사태) 이후 반공 정책 강화."],[2,7,"3선 개헌(1969)","박정희 대통령의 3회 연임 허용 개헌안. 야당·시민·학생 반대 속에 국회 별관에서 날치기 통과. 이후 1971년 제7대 대통령 선거에서 박정희 3선(3번째 당선)."],[2,7,"닉슨 독트린(1969)","미국이 아시아에서 직접적·군사적 개입을 줄이겠다는 선언 → 주한 미군 일부 철수, 냉전 완화."],[2,7,"7·4 남북 공동 성명(1972)","자주·평화·민족 대단결의 통일 3대 원칙에 합의."],[2,7,"10월 유신(1972.10)","박정희 정부가 비상계엄 선포, 국회 해산, 유신 헌법 확정(국민투표)."],[2,7,"유신 헌법","대통령 임기 6년·중임 제한 철폐, 대통령을 통일 주체 국민 회의에서 간선, 국회의원 1/3 추천권·국회 해산권·법관 인사권으로 삼권 분립 무력화, 긴급 조치권(국민의 기본권을 제한할 수 있음)."],[2,7,"긴급 조치","유신 헌법 반대·비판을 금지하고 위반 시 처벌한 대통령의 특별 조치."],[2,7,"유신 반대 운동","김대중 납치 사건(1973) 진상 규명 요구 대학생 시위, 개헌 청원 100만 인 서명 운동(장준하·백낙청 등), 3·1 민주 구국 선언(1976, 함석헌·김대중 등), 천주교 사제단·언론인 등의 투쟁."],[2,7,"인혁당 재건위 사건(2차 인혁당 사건, 1975)","조작된 간첩 사건으로 8명 사형 집행(2007 재심 무죄)."],[2,7,"YH 무역 사건(1979)","가발 공장 폐업에 맞선 YH 여공들이 신민당사에서 농성. 강제 진압, 김영삼 총재 국회의원직 제명."],[2,7,"부·마 민주 항쟁(1979.10)","부산·마산(창원)에서 대학생 중심 유신 철폐·독재 타도 시위 → 비상계엄·공수 부대 투입. 박정희 정부 균열. 2019년 10월 16일을 국가 기념일로 지정."],[2,7,"10·26 사태(1979)","부·마 항쟁 수습 방법을 두고 정권 내부 갈등 → 중앙정보부장 김재규가 박정희 대통령을 시해. 유신 체제 붕괴."],[2,7,"경제 불황과 야당의 약진(1978~1979)","제2차 석유 파동(1979) 등으로 경제 불황, 10대 국회의원 선거(1978)에서 야당 득표율이 여당 앞섬."],[2,8,"서울의 봄","체코슬로바키아 '프라하의 봄'에서 유래. 10·26 사태 후 1980년 봄, 민주화에 대한 기대가 높아진 시기."],[3,8,"신군부","5·16 군사 정변 세력(구군부)과 구분하기 위한 표현으로 전두환 중심의 군부 세력."],[2,8,"12·12 군사 반란(1979)","신군부가 최규하 대통령 선출 후 군 장악을 위해 일으킨 반란."],[2,8,"5·17 비상계엄 확대","신군부가 계엄을 전국으로 확대하고 김대중 등 야당 인사·시위 주도자 체포 → '서울의 봄' 막을 내림."],[2,8,"5·18 민주화 운동(1980.5.18~27)","광주 전남대 앞에서 학생들이 '비상계엄 해제', '전두환 퇴진'을 외치며 시위 → 신군부 공수 부대 폭력 진압 → 시민 참여 확산, 계엄군 발포로 수많은 사상자 → 시민군 조직, 계엄군의 광주 고립 → 시민들은 자치 질서 유지(대동 세상) → 5.27 계엄군 탱크·헬기 동원 진압."],[2,8,"대동 세상","고립된 광주에서 시민들이 서로 나누고 질서를 지킨 공동체 정신."],[2,8,"5·18 민주화 운동의 기억·의의","1995 5·18 민주화 운동 등에 관한 특별법 제정(12·12 군사 반란, 5·18 책임자 처벌·피해자 명예 회복), 1997 국가 기념일 지정(5월 18일), 2011 유네스코 세계 기록 유산 등재. 이후 민주화 운동의 토대가 됨."],[3,9,"국가 보위 비상 대책 위원회(국보위)","신군부가 설치한 초헌법적 기구. 정치인 활동 규제, 언론 통폐합, 삼청 교육대 운영 등."],[3,9,"삼청 교육대","사회 정화 명분으로 설치, 많은 사람을 불법 연행해 가혹 행위·인권 유린."],[2,9,"전두환 정부 수립","1980.8 통일 주체 국민 회의에서 대통령 선출 → 헌법 개정(대통령 임기 7년 단임, 선거인단 간선제) → 1981 다시 선출."],[2,9,"전두환 정부의 유화 정책","야간 통행금지 해제, 중·고교생 두발·교복 자율화, 프로 야구 출범 등."],[2,9,"보도 지침","정부가 언론사에 내린 보도 통제 지시(1986 폭로)."],[2,9,"학생·야당의 저항","5·18 진상 규명 요구, 부산 미국 문화원 방화 사건(1982), 신한민주당 창당(1985, 2·12 총선 제1야당), 직선제 개헌 천만인 서명 운동."],[2,9,"박종철 고문치사 사건(1987.1)","서울대생 박종철이 경찰 고문으로 사망, '탁 치니 억 하고 죽었다' 발표로 은폐 시도 → 시민·학생의 진상 규명, 직선제 요구."],[2,9,"4·13 호헌 조치(1987)","전두환 대통령이 직선제 개헌 요구를 거부하고 기존 헌법(간선제)으로 다음 대통령을 선출하겠다는 발표."],[2,9,"박종철 고문 은폐·조작 폭로","5·18 천주교 정의구현 전국사제단의 폭로 → 민주 헌법 쟁취 국민운동 본부 결성(호헌 철폐 요구)."],[2,9,"이한열 최루탄 피격(1987.6.9)","연세대생 이한열이 시위 중 최루탄에 맞아 중태(7월 사망) → 시민·학생의 분노 확산."],[2,9,"6·10 국민 대회","민주 헌법 쟁취 국민운동 본부가 전국에서 호헌 철폐·독재 타도 요구 개최. 직장인(넥타이 부대), 중·고교생, 상인 등 시민 참여."],[2,9,"6·29 선언(1987)","여당 대통령 후보 노태우가 직선제 개헌, 언론 자유 보장, 정당 활동 보장, 김대중 사면·복권 등을 약속. 평가는 엇갈림(민주주의 사회의 첫걸음 vs 독재 세력의 분열 회피·정권 재창출 수단)."],[2,9,"6월 민주 항쟁의 의의","시민이 군사 독재 정권의 탄압에 맞서 민주주의를 이뤄 낸 운동. 평화적 정권 교체의 길을 열고 각 분야 민주화 운동의 원동력."],[2,9,"민주화 운동 기념관","옛 남영동 대공 분실(박종철이 고문당한 곳)을 2018년 민주인권기념관으로 바꿈."],[2,10,"제헌 헌법(1948)","국회 간선 대통령, 임기 4년, 중임 1회."],[2,10,"제1차 개헌(발췌 개헌, 1952)","계엄령 아래 기립 표결로 통과시킨 개헌으로, 대통령 선출 방식을 국회 간선제에서 직선제로 바꿈."],[2,10,"제2차 개헌(사사오입 개헌, 1954)","초대 대통령 중임 제한 철폐."],[2,10,"제3차 개헌(1960)","내각 책임제·양원제(민의원·참의원)."],[2,10,"제4차 개헌(1960)","3·15 부정 선거 관련자 처벌을 위한 소급 입법 근거(반민주 행위자 처벌법)."],[2,10,"제5차 개헌(1962)","대통령 중심제, 단원제 국회, 대통령 임기 4년·중임제, 헌법에 4·19 혁명 정신 처음 명시."],[2,10,"제6차 개헌(1969, 3선 개헌)","대통령 3선 연임 허용."],[2,10,"제7차 개헌(1972, 유신 헌법)","통일 주체 국민 회의 간선, 임기 6년, 중임 제한 철폐."],[2,10,"제8차 개헌(1980)","국가 보위 비상 대책 위원회 주도, 대통령 임기 7년 단임, 간선제."],[2,10,"제9차 개헌(1987)","대통령 직선제, 임기 5년 단임(6월 민주 항쟁의 결과, 현행 헌법)."],[2,11,"대학 교수단의 시국 선언(1960.4.25)","4·19 혁명 중 교수 258명이 '학생의 피에 보답하라'는 플래카드를 들고 시위. 이승만 대통령 하야에 영향."],[2,11,"긴급 조치 제1호(1974)","유신 헌법 비판·부정·개정 주장 금지, 위반자는 영장 없이 체포, 15년 이하 징역."],[2,11,"3·1 민주 구국 선언(1976.3.1)","유신 체제 비판, 긴급 조치 철폐와 민주주의 회복 요구."],];
+const PG=["74~75쪽","76~80쪽","78~79쪽","82~85쪽","88~91쪽","92~95쪽","98~99쪽","100~103쪽","104~105쪽","106~108쪽","109쪽","110~111쪽","112~117쪽"];
+/* ---- 교재 쪽수 ---- */
+const PGMIN=74,PGMAX=111;
+const secOf=p=>p<=75?0:p<=77?1:p<=79?2:p<=81?1:p<=87?3:p<=91?4:p<=97?5:p<=99?6:p<=103?7:p<=105?8:p<=108?9:p===109?10:p<=111?11:12;
+function parsePages(spec){const out=[];String(spec).replace(/쪽/g,'').split('·').forEach(part=>{const m=part.trim().match(/^(\d+)(?:~(\d+))?$/);if(!m)return;const a=+m[1],b=m[2]?+m[2]:a;for(let p=a;p<=b;p++)out.push(p)});return out}
+/* 기존 키워드의 정확한 쪽수 (키워드 파일 기준). 목록에 없으면 구간 전체로 처리 */
+const PF={};
+[['74',['8·15 광복','광복','조선 건국 준비 위원회','한국 민주당']],
+['74·78',['여운형']],['74·78·82',['이승만']],['74·78·79',['김구']],['74·75',['조선 인민 공화국']],
+['75',['38도선 설정','미군정','소련군','미국·소련의 38도선 이남/이북 통치 방식 비교']],
+['76',['모스크바 3국 외상 회의','신탁 통치','모스크바 결정 4개 요지']],['76·77',['찬탁/반탁 갈등']],
+['77',['신탁 통치 보도 왜곡','제1차 미·소 공동 위원회','미디어 리터러시']],
+['79~81',['제주 4·3 사건']],['81',['제주 4·3 사건의 진상 규명 노력','제주 4·3 평화 공원·4·3 평화기념관']],
+['78',['정읍 발언','좌우 합작 운동 중단']],['78·79',['좌우 합작 운동','좌우 합작 7원칙']],
+['79',['제2차 미·소 공동 위원회','유엔 총회 결의','남북 협상']],
+['82',['5·10 총선거','제헌 국회','대한민국 정부 수립','제헌 헌법(1948.7.17)']],['83',['북한 정권 수립']],
+['84',['반공 체제 강화','국민 보도 연맹','반민족 행위 처벌법','반민족 행위 특별 조사 위원회']],
+['85',['농지 개혁법','경자유전','지가 증권','화폐로 보는 광복']],
+['94',['귀속 재산','전후 복구','원조','삼백 산업','원조 의존의 한계']],
+['88',['북한의 남침 준비','애치슨 선언']],
+['89',['6·25 전쟁 발발','유엔군','인천 상륙 작전','중국군 개입과 1·4 후퇴','정전 협상','정전 협정']],
+['89·90',['한·미 상호 방위 조약']],['90',['집단 학살']],['90·97',['이산가족']],['91',['피란민의 삶']],
+['92',['거창 양민 학살 사건·국민 방위군 사건','발췌 개헌']],['92·93',['국가 보안법']],
+['93',['사사오입 개헌','진보당 사건·조봉암','3대 대통령 선거']],['95',['북한','북한 전후 복구']],
+['97',['이산가족 상봉 역사']],
+['98',['3·15 부정 선거','2·28 대구 학생 시위','마산 시위']],['99',['4·19 혁명','4·19 혁명의 의의','장면 내각']],
+['100',['5·16 군사 정변','제3공화국']],['100·101',['한·일 협정','한·일 협정 쟁점']],
+['101',['베트남 전쟁 파병','향토 예비군 창설·학생 군사 교육','3선 개헌']],
+['102',['닉슨 독트린','7·4 남북 공동 성명','10월 유신','유신 헌법','긴급 조치','인혁당 재건위 사건']],
+['102·103',['유신 반대 운동']],['103',['YH 무역 사건','부·마 민주 항쟁','10·26 사태','경제 불황과 야당의 약진']],
+['104',['서울의 봄','신군부','12·12 군사 반란','5·17 비상계엄 확대']],['104·105',['5·18 민주화 운동']],
+['105',['대동 세상','5·18 민주화 운동의 기억·의의']],
+['106',['국가 보위 비상 대책 위원회','삼청 교육대','전두환 정부 수립','전두환 정부의 유화 정책','보도 지침']],
+['107',['학생·야당의 저항','박종철 고문치사 사건']],['107·108',['4·13 호헌 조치']],
+['108',['박종철 고문 은폐·조작 폭로','이한열 최루탄 피격','6·10 국민 대회','6월 민주 항쟁의 의의','민주화 운동 기념관']],
+['108·111',['6·29 선언']],['99·111',['대학 교수단의 시국 선언']],
+['111',['긴급 조치 제1호','3·1 민주 구국 선언']]
+
+].forEach(([sp,arr])=>arr.forEach(k=>{PF[k]=sp}));
+const pgSpec=(raw,core,t,s)=>s||PF[raw]||PF[core]||PG[t].replace('쪽','');
+
+/* ---- 새 키워드 (txt 반영): [분류, 키워드, 설명, 교재 쪽수] ---- */
+const NEWRAW=[
+/* 인물 */
+[1,"김규식","여운형과 함께 좌우 합작 위원회를 이끌고, 김구와 함께 평양 남북 협상에 참여해 통일 정부를 세우려는 노력을 이어 간 인물.","78·79"],
+[1,"송진우","건준에 비판적이던 우익 세력을 모아 한국 민주당을 조직한 인물.","74"],
+[1,"박헌영","일제 강점기 사회주의자로 좌우 합작 위원회에 참여하지 않았고, 남로당을 결성한 뒤 월북해 북한 부수상까지 올랐으나 6·25 전쟁 후 숙청된 인물.","78·95"],
+[1,"김일성","소련군과 함께 귀국한 공산주의자. 북조선 임시 인민 위원회 위원장(1946.2)을 거쳐 조선 민주주의 인민 공화국 수상(1948.9.9)이 되었고, 6·25 전쟁 후 반대 세력을 제거해 1인 독재 체제를 강화함.","75·83·95"],
+[1,"조만식","평안남도 건국 준비 위원회를 결성하고 신탁 통치 반대 운동을 벌이다 연금된 인물.","83"],
+[1,"신익희","제헌 국회의 국회 의장을 맡은 인물.","82"],
+[1,"김병로","대한민국 정부 수립 당시 대법원장을 맡은 인물.","82"],
+[1,"이시영","대한민국 정부 수립 당시 초대 부통령으로 선출된 인물.","82"],
+[1,"김익렬","제주도 국방 경비대 9연대장으로, 무장대와 평화 협상(1948.4.28)을 벌였으나 강경 진압을 거부해 해임된 인물.","80"],
+[1,"문형순","성산포 경찰서장으로, '부당하므로 불이행'이라는 글을 남겨 학살 명령을 거부한 인물.","80"],
+[1,"노무현","대통령으로서 제주 4·3 사건(2003)과 국민 보도 연맹원 학살(2008)에 대해 공식 사과한 인물.","81·90"],
+[1,"김덕기·박춘금·김동환","반민족 행위 처벌법 적용 여부를 판단해 보는 친일 인물 사례(경찰·총독부 관료 / 중의원·지원병제 / 친일 단체·잡지 발행).","86"],
+[1,"김두봉","한글 학자이자 독립운동가로 북한 정권의 초대 최고 인민 회의 상임 위원장을 지냈으나, 6·25 전쟁 후 김일성을 비판하다 숙청된 인물.","95"],
+[1,"김원봉","의열단 출신 독립운동가로 월북해 국가 검열상·최고 인민 회의 부의장을 지냈으나 6·25 전쟁 후 숙청된 인물.","95"],
+[1,"스탈린","소련의 지도자로 북한의 남침 계획에 동의한 인물. 그의 사후 소련에서는 개인숭배 비판이 일어남.","88·95"],
+[1,"애치슨(미국 국무 장관)","애치슨 선언(1950.1)을 발표한 인물.","88"],
+[1,"조봉암","무소속으로 제3대 대통령 선거에 출마해 경쟁자로 부상했고, 평화 통일을 주장하며 진보당을 창당했다가 간첩 혐의로 사형(1959)당한 인물. 2011년 대법원 재심에서 무죄가 선고됨.","93"],
+[1,"이기붕","자유당 후보로 3·15 부정 선거를 통해 부통령에 당선되려 한 인물.","98"],
+[1,"김주열","부정 선거 반대 시위 중 실종되었다가 4월 11일 최루탄이 박힌 채 마산 앞바다에서 발견된 학생.","98"],
+[1,"윤보선","4·19 혁명 후 국회에서 대통령으로 선출된 인물.","99"],
+[1,"장면(국무총리)","윤보선 대통령이 지명하고 국회의 인준을 받아 4·19 혁명 후 내각을 이끈 인물.","99"],
+[1,"강명희","수송초등학교 학생으로, 4·19 시위 때 글을 남긴 인물.","99"],
+[1,"박정희","5·16 군사 정변(1961)을 주도하고 1963년 대통령에 당선된 인물. 한·일 협정, 베트남 파병, 3선 개헌, 10월 유신을 추진하며 경제 개발 5개년 계획을 이끌었고, 10·26 사태 때 김재규에게 피살됨.","100~103"],
+[1,"김종필","중앙정보부장으로서 일본 외무상 오히라와 비밀 메모(1962)를 작성한 인물.","100"],
+[1,"오히라","일본 외무상으로서 김종필과 비밀 메모를 작성한 인물.","100"],
+[1,"김대중","1973년 일본에서 납치되었고, 1976년 3·1 민주 구국 선언에 참여한 인물.","102·103"],
+[1,"장준하·백낙청","유신 헌법 개정을 요구하는 개헌 청원 100만 인 서명 운동을 이끈 인물들.","102"],
+[1,"함석헌","1976년 3·1 민주 구국 선언을 발표한 인물 가운데 한 사람.","103·111"],
+[1,"김영삼","신민당 총재로서 YH 사건 후 국회의원직에서 제명(1979)된 인물. 1980년대에는 민주화 추진 협의회와 신한민주당 창당에 참여함.","103·107"],
+[1,"김재규","중앙정보부장으로서 10·26 사태 때 박정희 대통령을 시해한 인물.","103"],
+[1,"브라운(주한 미국 대사)","브라운 각서(1966)를 전달한 인물.","101"],
+[1,"닉슨(미국 대통령)","닉슨 독트린(1969)을 발표해 미국의 아시아 개입을 줄이겠다고 선언한 인물.","102"],
+[1,"최규하","10·26 사태 후 대통령이 되었으나 신군부의 압력으로 물러난 인물.","104·106"],
+[1,"전두환","신군부의 중심으로 12·12 군사 반란과 5·17 비상계엄 확대를 일으키고 국보위를 설치한 뒤, 1980.8 대통령에 선출되어 7년 단임제 헌법을 만든 인물. 1987년 4·13 호헌 조치를 발표함.","104·106·107"],
+[1,"박종철","서울대생으로 1987.1 경찰의 고문으로 사망(남영동 대공 분실)한 인물.","107·108"],
+[1,"이한열","연세대생으로 1987.6.9 시위 중 최루탄에 맞아 빈사 상태에 빠진 인물.","108"],
+[1,"노태우","민주정의당 대통령 후보로서 6·29 선언을 발표한 인물.","108·111"],
+/* 사건 */
+[2,"트루먼 독트린","냉전이 심화되던 상황에서 나온 미국의 정책으로, 미군정이 좌우 합작 운동에 대한 지지를 철회하는 배경이 됨.","78"],
+[2,"개헌 청원 100만 인 서명 운동","유신 체제에 맞선 반대 운동의 하나로, 장준하·백낙청 등이 헌법 개정을 청원하며 벌인 서명 운동.","102"],
+[2,"김대중 납치 사건","1973년 일본에서 정치인이 납치된 사건. 진상 규명을 요구하는 대학생 시위가 일어나는 등 유신 반대 운동으로 이어짐.","102"],
+[2,"1·21 사태(1968)","1968년 북한 특수 부대가 청와대 습격을 시도한 사건. 이후 향토 예비군 창설·학생 군사 교육(교련)·주민 등록 제도 등 반공 정책이 강화됨.","101"],
+[2,"이산가족 상봉 초기 사례","1964년 신금단 부녀가 도쿄에서 만났고 1971년에는 한필성·한필화가 통화함. 이후 1983년 KBS 「이산가족을 찾습니다」 방송과 1985년 첫 남북 이산가족 상봉으로 이어짐.","97"],
+[2,"6월 민주 항쟁(1987)","박종철 고문치사 은폐와 4·13 호헌 조치에 맞서 학생·시민이 직선제 개헌을 요구한 항쟁. 6·10 국민 대회를 거쳐 노태우의 6·29 선언을 이끌어 냄.","108"],
+/* 집단 */
+[3,"독립 촉성 중앙 협의회","이승만이 귀국 후 중심이 되어 결성한 우익 단체.","74"],
+[3,"한국 독립당","김구가 대한민국 임시 정부 요인들과 귀국한 뒤 중심이 되어 활동한 정당.","74"],
+[3,"미·소 공동 위원회","한반도에 임시 정부를 세우기 위해 협의하려고 미국과 소련이 설치한 기구.","76·77"],
+[3,"좌익·우익·중도 세력","신탁 통치 문제를 둘러싸고 대립한 정치 세력 구도. 우익은 반탁, 좌익은 찬탁 쪽으로 기울었고 중도 세력은 임시 정부 수립을 위해 미·소 공동 위원회에 협조하자고 주장함.","76·77"],
+[3,"좌우 합작 위원회","여운형·김규식 등 중도 세력이 구성한 단체로, 미군정의 지원을 받음. 김구·이승만·한민당과 박헌영은 참여하지 않음.","78"],
+[3,"유엔 한국 임시 위원단","남북한 총선거를 감시하려고 유엔 총회 결의로 구성된 기구. 소련이 38도선 이북 방문을 거부함.","79"],
+[3,"북조선 임시 인민 위원회","1946.2 김일성이 위원장을 맡아 구성된 북한의 임시 기구.","83"],
+[3,"조선 인민군","1948년에 창설된 북한의 군대.","83"],
+[3,"지주·소작농·농민","농지 개혁(유상 매입·유상 분배)으로 토지를 팔거나 분배받게 된 계층.","85"],
+[3,"조선 의용군","중국 국공 내전에 참여했다가 북한군에 편입되어 북한의 군사력 강화에 기여한 부대.","88"],
+[3,"중국군","6·25 전쟁에 개입해 국군·유엔군이 1·4 후퇴를 하게 만든 군대.","89"],
+[3,"중립국 송환 위원회","정전 협정에서 송환을 거부한 포로를 인계받아 처리하는 기구.","89"],
+[3,"일본(국가)","6·25 전쟁 때 전쟁 물자 수출로 경제를 부흥시켰고, 박정희 정부와 한·일 협정을 체결한 나라.","90·100"],
+[3,"피란민·전쟁고아·학도 의용군·시장 여성","6·25 전쟁 속에서 다양한 삶을 살아간 사람들.","91"],
+[3,"자유당","이승만의 지지 기반이 된 정당으로, 사사오입 개헌과 3·15 부정 선거를 주도함.","92·93·98"],
+[3,"진보당","조봉암이 창당했다가 이승만 정부에 의해 해체된 정당.","93"],
+[3,"국민반","이승만 정부가 주민을 동원하고 감시하는 데 활용한 조직.","93"],
+[3,"민주당","4·19 혁명 후 총선에서 승리해 장면 내각을 구성했으나 분열한 정당.","99"],
+[3,"과도 정부","4·19 혁명 후 허정을 중심으로 구성되어 내각 책임제·양원제 개헌을 추진한 정부.","99"],
+[3,"국가 재건 최고 회의","5·16 군사 정변 후 입법·사법·행정권을 장악한 기구.","100"],
+[3,"중앙정보부","박정희 정부가 설치한 정보 기구로, 김종필과 김재규가 부장을 지냄.","100·103"],
+[3,"민주공화당","박정희 정부의 여당으로, 5·16 군사 정변 후 비밀리에 창당됨.","100"],
+[3,"베트남 파병 군인","베트남 전쟁에 파병되어 외화를 벌어들였으나 고엽제 피해 등을 입은 집단.","101"],
+[3,"통일 주체 국민회의","유신 체제에서 대통령을 선출하고 국회의원 3분의 1을 추천한 기구.","102"],
+[3,"신민당","YH 무역 노동자들이 농성한 당사의 정당으로, 총재 김영삼이 국회의원직에서 제명됨.","103"],
+[3,"신한민주당","김영삼·김대중 등이 창당해 1985년 2·12 총선에서 제1야당이 된 정당.","107"],
+[3,"민주 헌법 쟁취 국민운동 본부","박종철 고문 은폐 폭로 이후 호헌 철폐를 요구하며 6월 민주 항쟁을 이끈 단체.","108"],
+[3,"민주정의당","전두환 정부의 여당으로, 노태우가 대통령 후보였음.","108"],
+[3,"천주교 정의구현 전국사제단","박종철 고문치사 사건의 은폐·조작을 폭로한 천주교 단체.","108"],
+];
+const CATS=[{id:1,n:'인물'},{id:2,n:'사건'},{id:3,n:'단체'}];
+const CATN={1:'인물',2:'사건',3:'단체'};
+const TL=[[1945,8,15,"8·15 광복"],[1945,9,0,"미군정 실시"],[1945,12,0,"모스크바 3국 외상 회의"],[1946,3,0,"제1차 미·소 공동 위원회"],[1946,7,0,"좌우 합작 위원회"],[1946,10,0,"좌우 합작 7원칙"],[1947,5,0,"제2차 미·소 공동 위원회"],[1947,11,0,"유엔 총회 총선거안 결의"],[1948,2,0,"선거 가능 지역에서만 선거 결의"],[1948,4,0,"제주 4·3 사건"],[1948,4,0,"남북 협상"],[1948,5,10,"5·10 총선거"],[1948,7,17,"제헌 헌법 공포"],[1948,8,15,"대한민국 정부 수립"],[1948,9,9,"북한 정권 수립"],[1948,9,0,"반민족 행위 처벌법"],[1948,10,0,"여수·순천 10·19 사건"],[1948,12,0,"국가 보안법"],[1949,6,0,"농지 개혁법"]];
+/* 연표 문제용 추가 사건 [연,월,일,사건] — 모두 교재 키워드 파일 본문에 나온 연도·날짜 */
+const EXTRA_EV=[
+ [1946,2,0,'북조선 임시 인민 위원회 수립 (김일성 위원장)'],[1946,6,3,'정읍 발언 (이승만)'],[1947,3,1,'3·1절 기념식 후 제주 발포 사건'],
+ [1948,10,0,'반민족 행위 특별 조사 위원회(반민 특위) 설치'],[1949,9,0,'도안을 크게 바꾼 화폐 발행 시작'],[1951,0,0,'반민족 행위 처벌법 폐지'],
+ [1999,12,0,'제주 4·3 특별법 국회 통과'],[2003,10,0,'제주 4·3 진상 조사 보고서 확정'],
+ [2014,3,0,'제주 4·3 희생자 추념일 국가 기념일 지정'],[2021,12,0,'제주 4·3 특별법 개정 (집단 희생자 보상)'],
+ [1950,1,0,'애치슨 선언 (미국 태평양 방위선 발표)'],[1950,6,25,'6·25 전쟁 발발'],[1950,9,0,'인천 상륙 작전'],[1951,1,4,'1·4 후퇴 (서울 재함락)'],
+ [1951,0,0,'정전 협상 시작'],[1952,0,0,'발췌 개헌 (대통령 직선제)'],[1953,7,27,'정전 협정 체결'],[1953,0,0,'한·미 상호 방위 조약 체결'],
+ [1954,0,0,'사사오입 개헌'],[1956,0,0,'제3대 대통령 선거 (이승만 당선, 조봉암 선전)'],[1956,0,0,'천리마 운동 시작 (북한)'],[1959,0,0,'조봉암 사형 집행'],
+ [1983,0,0,'KBS 「이산가족을 찾습니다」 방송'],[1985,0,0,'첫 남북 이산가족 상봉'],[2000,0,0,'제1차 남북 이산가족 상봉'],
+ [1960,2,28,'2·28 대구 학생 시위'],[1960,3,15,'3·15 부정 선거'],[1960,4,11,'마산 김주열 학생 시신 발견'],[1960,4,19,'4·19 혁명'],
+ [1960,4,25,'대학 교수단 시국 선언'],[1960,4,26,'이승만 대통령 하야'],[1961,5,16,'5·16 군사 정변'],[1962,0,0,'제5차 개헌 (대통령 중심제·단원제, 4·19 정신 명시)'],
+ [1963,0,0,'박정희 대통령 당선 (제3공화국)'],[1964,6,3,'6·3 시위 (한·일 회담 반대)'],[1965,0,0,'한·일 협정 체결'],[1966,0,0,'브라운 각서'],
+ [1968,1,21,'1·21 사태 (북한 특수 부대 청와대 습격)'],[1969,0,0,'3선 개헌'],[1969,0,0,'닉슨 독트린'],[1971,0,0,'제7대 대통령 선거 (박정희 3선)'],
+ [1972,7,4,'7·4 남북 공동 성명'],[1972,10,0,'10월 유신 (유신 헌법 확정)'],[1973,0,0,'김대중 납치 사건'],[1974,0,0,'긴급 조치 제1호 선포'],
+ [1975,0,0,'인혁당 재건위 사건 (사형 집행)'],[1976,3,1,'3·1 민주 구국 선언'],[1978,0,0,'제10대 국회의원 선거 (야당 득표율이 여당 앞섬)'],
+ [1979,0,0,'YH 무역 사건'],[1979,10,0,'부·마 민주 항쟁'],[1979,10,26,'10·26 사태 (박정희 시해)'],[1979,12,12,'12·12 군사 반란'],
+ [1980,5,17,'5·17 비상계엄 확대'],[1980,5,18,'5·18 민주화 운동 시작'],[1980,5,27,'계엄군의 광주 진압 (5·27)'],[1980,8,0,'전두환, 통일 주체 국민 회의에서 대통령 선출'],
+ [1982,0,0,'부산 미국 문화원 방화 사건'],[1985,0,0,'신한민주당 창당 (2·12 총선 제1야당)'],[1986,0,0,'보도 지침 폭로'],[1987,1,0,'박종철 고문치사 사건'],
+ [1987,4,13,'4·13 호헌 조치'],[1987,6,9,'이한열 최루탄 피격'],[1987,6,10,'6·10 국민 대회'],[1987,6,29,'6·29 선언'],
+ [1987,0,0,'제9차 개헌 (대통령 직선제, 5년 단임)'],[1995,0,0,'5·18 민주화 운동 등에 관한 특별법 제정'],[1997,0,0,'5·18 국가 기념일 지정'],
+ [2011,0,0,'5·18 기록물 유네스코 세계 기록 유산 등재'],[2018,0,0,'옛 남영동 대공 분실, 민주인권기념관으로 전환'],[2023,0,0,'4·19 혁명 기록물 유네스코 세계 기록 유산 등재'],
+ [1948,4,28,'제주 평화 협상 (김익렬)'],[1962,0,0,'김종필·오히라 메모'],[1964,0,0,'신금단 부녀 도쿄 상봉'],[1971,0,0,'한필성·한필화 통화'],[2007,0,0,'조봉암 사건 진실·화해위 조작 발표'],[2008,0,0,'국민 보도 연맹 학살 대통령 사과'],[2011,0,0,'조봉암 대법원 재심 무죄'],[2015,0,0,'KBS 이산가족 방송 유네스코 기록 유산 등재'],[2019,10,16,'부·마 민주 항쟁 국가 기념일 지정'],
+ 
+ 
+ 
+];
+const PERSONS=['김일성','박헌영','김구','김규식','이승만','여운형','송진우','조만식','이시영','스탈린','애치슨','트루먼','조봉암','조병옥','이기붕','윤보선','장면','박정희','김종필','오히라','김대중','김영삼','장준하','백낙청','함석헌','김재규','최규하','전두환','노태우','박종철','이한열','김주열','노무현','김두봉','김원봉','닉슨'];
+const PLACES=['평양','덕수궁','서울','인천','마산','부산','대구','광주','제주','흥남','낙동강','압록강','신민당사','청와대','경무대','남영동','베트남','중국','소련','미국','일본','유엔','국회','자유당','민주당','신민당','신한민주당','민주공화당','중앙정보부','서북 청년회','연세대','서울대','전남대','38도선'];
+const ALIAS_MANUAL={'조선 건국 준비 위원회':['건준','건국준비위원회'],'한국 민주당':['한민당'],'8·15 광복':['광복','8.15광복']};
+
+/* ============================================================
+   유틸
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let R=Math.random;const rnd=()=>R();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const one=a=>a[Math.floor(rnd()*a.length)];
+function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const normK=s=>String(s).toLowerCase().replace(/[^0-9a-z가-힣]/g,'');
+const isH=c=>/[가-힣]/.test(c||'');
+const HAN=/[가-힣]/;
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const choOf=s=>[...s].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
+function ds(d){d=d||new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+const dupT=(a,b)=>{const x=normK(a),y=normK(b);return x===y||(x.length>=3&&y.length>=3&&(x.includes(y)||y.includes(x)))};
+
+/* ============================================================
+   저장소 (localStorage 실패 시 메모리로 동작)
+   ============================================================ */
+const LS='kh2_daehan_v1';
+function loadS(){try{const r=localStorage.getItem(LS);return r?JSON.parse(r):{}}catch(e){return {}}}
+const S=Object.assign({lv:{},seen:{},star:{},wrong:{},ans:0,ok:0,bestCombo:0,xp:0,day:{},sd:0,last:'',bsurv:0,batk:0,bmatch:{},daily:{},theme:'',goal:20,ach:{},title:'',qn:0,perfect:0,fcn:0,fast:0,night:0,pgq:0,cleared:0,ws:0,bws:0,flawless:0,blink:0,tg:0,md:{},ty:{},ultra:0,h3:0},loadS());
+let DEVSNAP=null;
+function persist(){if(DEVSNAP!==null)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function applyTheme(){const r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme')}
+
+/* ============================================================
+   항목 준비
+   ============================================================ */
+function mkShort(d){
+  const ss=d.split(/\.\s+/).map(x=>x.replace(/\.$/,'').trim()).filter(Boolean);
+  let s=ss[0]||d; if(s.length<14&&ss[1]) s+='. '+ss[1];
+  if(s.length>58){const cut=s.slice(0,58);const k=Math.max(cut.lastIndexOf(', '),cut.lastIndexOf(' '));s=cut.slice(0,k>30?k:58).replace(/[,，]\s*$/,'')+'…'}
+  return s;
+}
+function prep(r,id){
+  const [c,t,raw,d,spec0]=r;const paren=[];
+  const core=raw.replace(/\(([^)]*)\)/g,(m,p)=>{paren.push(p);return ''}).replace(/\s+/g,' ').trim();
+  const isConst=/^제(\d+차 개헌|헌 헌법)/.test(raw);
+  let label=core;
+  if(isConst) label=raw;
+  else{const p=paren.find(p=>HAN.test(p)&&!/\d/.test(p)&&p.length<=8); if(p&&paren.length===1) label=core+'('+p+')';}
+  const al=new Set(),disp=[core];
+  const add=t=>{const n=normK(t);if(n.length>=2)al.add(n)};
+  add(core); if(isConst) add(raw.replace(/\([^)]*\)/g,''));
+  paren.forEach(p=>p.split(/[,，]/).map(x=>x.trim()).forEach(x=>{
+    if(!HAN.test(x)) return; const n=normK(x).length;
+    if(isConst||(!/\d/.test(x)&&n>=3)){add(x);disp.push(x)}
+  }));
+  const parts=core.split('·'); if(parts.length>1&&parts.every(p=>normK(p).length>=3)) parts.forEach(p=>{add(p);disp.push(p.trim())});
+  (ALIAS_MANUAL[core]||[]).forEach(a=>{add(a);disp.push(a)});
+  return {id,c,t,raw,core,label,d,short:mkShort(d),al:[...al],mask:disp.filter(x=>x.length>=2),pg:pgSpec(raw,core,t,spec0)+'쪽',pages:parsePages(pgSpec(raw,core,t,spec0))};
+}
+const ITEMS=RAW.concat(NEWRAW.map(r=>[r[0],secOf(parsePages(r[3])[0]),r[1],r[2],r[3]])).map(prep);
+const EV=[].concat(TL.map(t=>t.slice()),EXTRA_EV).map((e,i)=>({id:i,y:e[0],m:e[1],d:e[2],n:e[3]}));
+const evDate=e=>e.y+'년'+(e.m?' '+e.m+'월':'')+(e.d?' '+e.d+'일':'');
+const evCmp=(a,b)=>a.y!==b.y?(a.y<b.y?-1:1):(a.m&&b.m&&a.m!==b.m)?(a.m<b.m?-1:1):(a.m&&b.m&&a.m===b.m&&a.d&&b.d&&a.d!==b.d)?(a.d<b.d?-1:1):0;
+const evSort=(a,b)=>(a.y*10000+a.m*100+a.d)-(b.y*10000+b.m*100+b.d)||a.id-b.id;
+
+/* 빈칸 후보 어휘 */
+const VOCAB=[];{
+  const seen=new Set();
+  ITEMS.forEach(it=>[it.core].forEach(t=>{const n=t.length;if(n>=3&&n<=16&&!seen.has(t)&&!/^[\d·.\s]+$/.test(t)){seen.add(t);VOCAB.push({t,kind:'term',owner:it.id,c:it.c})}}));
+  PERSONS.forEach(t=>{if(!seen.has(t)){seen.add(t);VOCAB.push({t,kind:'person',owner:null})}});
+  PLACES.forEach(t=>{if(!seen.has(t)){seen.add(t);VOCAB.push({t,kind:'place',owner:null})}});
+}
+const JOSA=new Set(['이','가','은','는','을','를','의','에','와','과','로','도','만','께']);
+function okBound(d,i,len){const p=d[i-1],n=d[i+len];if(isH(p))return false;if(isH(n)&&!JOSA.has(n))return false;return true}
+function occ(d,t){const out=[];let f=0,i;while((i=d.indexOf(t,f))>=0){if(okBound(d,i,t.length))out.push([i,i+t.length]);f=i+t.length}return out}
+function numHits(d){
+  const out=[];let m;
+  const ry=/(^|[^\d.])(1[89]\d\d|20[0-2]\d)(?!\d)/g;
+  while((m=ry.exec(d))){const i=m.index+m[1].length;out.push({i,t:m[2],kind:'year'})}
+  const rn=/(^|[^\d.·])(\d{1,3})(?=(?:년(?!대)|정보|개국|석|명|km|억|만))/g;
+  while((m=rn.exec(d))){const i=m.index+m[1].length;out.push({i,t:m[2],kind:'num'})}
+  return out;
+}
+const cntNum=(str,t)=>(str.match(new RegExp('(^|[^\\d.])'+t+'(?!\\d)','g'))||[]).length;
+function cands(it){
+  if(it._c) return it._c;
+  const d=it.d,out=[];
+  
+  numHits(d).filter(x=>x.kind==='num'&&cntNum(d,x.t)===1&&cntNum(it.label,x.t)===0).slice(0,2).forEach(x=>out.push({t:x.t,kind:'num',ranges:[[x.i,x.i+x.t.length]]}));
+  const terms=[];
+  VOCAB.forEach(v=>{
+    if(v.owner===it.id) return;
+    if(it.mask.some(m=>m.includes(v.t)||v.t.includes(m))) return;
+    if(it.label.includes(v.t)) return;
+    const r=occ(d,v.t); if(r.length) terms.push({t:v.t,kind:v.kind,owner:v.owner,ranges:r});
+  });
+  const keep=terms.filter(a=>!terms.some(b=>b!==a&&b.t.length>a.t.length&&b.t.includes(a.t)));
+  it._c=out.concat(keep);
+  return it._c;
+}
+const lv=id=>S.lv[id]||0;
+
+/* ============================================================
+   문제 생성
+   ============================================================ */
+const expl=it=>`<b>${esc(it.label)}</b><br>${esc(it.d)}<small>교재 ${esc(it.pg)} · ${CATN[it.c]}</small>`;
+const maskHTML=(d,it)=>{let t=d;it.mask.slice().sort((a,b)=>b.length-a.length).forEach(x=>{t=t.split(x).join('\u0002')});return esc(t).replace(/\u0002/g,'<span class="mask">○○○</span>')};
+const maskPlain=(d,it)=>{let t=d;it.mask.slice().sort((a,b)=>b.length-a.length).forEach(x=>{t=t.split(x).join('○○')});return t};
+function blankHTML(d,ranges,fill){const rs=ranges.slice().sort((a,b)=>a[0]-b[0]);let out='',p=0;rs.forEach(([s,e])=>{out+=esc(d.slice(p,s))+'<span class="blank">'+(fill?esc(fill):'')+'</span>';p=e});return out+esc(d.slice(p))}
+function distract(it,n,filter,txt){
+  const f=x=>x!==it&&!dupT(x.label,it.label)&&(!filter||filter(x));
+  const a=shuffle(ITEMS.filter(x=>f(x)&&x.c===it.c&&x.t===it.t)),b=shuffle(ITEMS.filter(x=>f(x)&&x.c===it.c&&x.t!==it.t)),c=shuffle(ITEMS.filter(x=>f(x)&&x.c!==it.c));
+  const out=[],seen=[txt(it)];
+  const tryAdd=x=>{const t=txt(x);if(seen.some(s=>dupT(s,t)))return;seen.push(t);out.push(x)};
+  for(const x of a){if(out.length>=Math.ceil(n*.6))break;tryAdd(x)}
+  for(const x of b){if(out.length>=n)break;tryAdd(x)}
+  for(const x of c){if(out.length>=n)break;tryAdd(x)}
+  for(const x of a){if(out.length>=n)break;tryAdd(x)}
+  return out;
+}
+const mcQ=(o,right,wrongs)=>Object.assign({kind:'mc',opts:shuffle([{t:right,ok:true},...wrongs.map(t=>({t,ok:false}))])},o);
+const base=(type,it)=>({type,itemId:it.id,c:it.c,tag:CATN[it.c],it,ansLabel:it.label,exp:expl(it)});
+
+const hintFor=it=>`${normK(it.core).length}글자 · 초성 ${choOf(it.core)}`;
+
+const TY={};
+function defT(o){TY[o.id]=o;return o}
+defT({id:'mc_k',cat:'basic',e:'①',name:'설명 → 키워드',desc:'6지선다 · 설명을 읽고 키워드 고르기',w:3,ok:()=>true,gen(it){
+  return mcQ(Object.assign(base('mc_k',it),{prompt:'다음 설명에 해당하는 키워드는?',stem:maskHTML(it.d,it)}),it.label,distract(it,5,null,x=>x.label).map(x=>x.label));}});
+defT({id:'mc_d',cat:'basic',e:'②',name:'키워드 → 설명',desc:'5지선다 · 키워드에 맞는 설명 고르기',w:2,ok:it=>it.short.length>=8,gen(it){
+  const w=distract(it,4,x=>x.short.length>=8&&!x.short.includes(it.core),x=>x.short).map(x=>x.short);
+  return mcQ(Object.assign(base('mc_d',it),{prompt:'다음 키워드에 대한 설명으로 옳은 것은?',stem:`<span class="lb">${esc(it.label)}</span>`}),it.short,w);}});
+defT({id:'short',cat:'basic',e:'✎',name:'단답형',desc:'설명을 읽고 키워드를 직접 입력',w:1,typed:1,ok:it=>{const n=normK(it.core).length;return n>=2&&n<=16},gen(it){
+  return Object.assign(base('short',it),{kind:'input',prompt:'다음 설명의 핵심 키워드를 쓰세요.',stem:maskHTML(it.d,it),answers:it.al,hint:hintFor(it),ph:'키워드 입력 후 Enter'});}});
+defT({id:'ox',cat:'basic',e:'⭕',name:'O/X 판정',desc:'설명이 맞는지 틀린지 판정',w:2,ok:()=>true,gen(it){
+  const body=it.d.length<=150?it.d:it.short;let truth=true,stmt=body,why='';
+  const r=rnd(),nums=numHits(body).filter(n=>n.kind!=='year');
+  if(r<.32&&nums.length){const n=one(nums);let w=+n.t;let v=w;while(v===w||v<=0)v=n.kind==='year'?w+(rnd()<.5?-1:1)*(1+Math.floor(rnd()*7)):Math.max(1,w+(rnd()<.5?-1:1)*(1+Math.floor(rnd()*3)));
+    stmt=body.slice(0,n.i)+v+body.slice(n.i+n.t.length);truth=false;why=`숫자를 바꾼 문장이에요. 정확한 내용은 “${n.t}”.`}
+  else if(r<.66){const o=one(ITEMS.filter(x=>x!==it&&x.t===it.t&&!dupT(x.label,it.label)&&!x.short.includes(it.core)&&x.short.length>=8).concat(ITEMS.filter(x=>x.c===it.c&&x!==it&&!dupT(x.label,it.label)&&!x.short.includes(it.core)&&x.short.length>=8)));
+    if(o){stmt=o.short;truth=false;why=`이 설명은 「${o.label}」에 대한 설명이에요.`}}
+  const q=Object.assign(base('ox',it),{kind:'ox',truth,prompt:'다음 설명이 옳으면 O, 틀리면 X',stem:`<span class="lb">${esc(it.label)}</span>${esc(stmt)}`,opts:[{ok:truth},{ok:!truth}]});
+  q.exp=(why?`<span style="color:var(--red)">${esc(why)}</span><br>`:'')+q.exp;return q;}});
+function clozeBuild(it,typed){
+  const c=one(cands(it));const d=it.d;
+  const stem=`<span class="lb">${esc(it.label)}</span>`+blankHTML(d,c.ranges);
+  const revealed=`<span class="lb">${esc(it.label)}</span>`+blankHTML(d,c.ranges,c.t);
+  let answers=[normK(c.t)];if(c.owner!=null&&ITEMS[c.owner])answers=answers.concat(ITEMS[c.owner].al);
+  const o=Object.assign(base(typed?'cloze_in':'cloze_mc',it),{prompt:'빈칸에 알맞은 말은?',stem,revealed,ansLabel:c.t,cand:c});
+  if(typed){return Object.assign(o,{kind:'input',answers,hint:c.kind==='term'||c.kind==='person'||c.kind==='place'?`${normK(c.t).length}글자 · 초성 ${choOf(c.t)}`:`${c.t.length}자리 숫자`,ph:'빈칸에 들어갈 말 입력'})}
+  let wr=[];
+  if(c.kind==='year'){const y=+c.t;const s=new Set([y]);while(s.size<5){const v=y+(rnd()<.5?-1:1)*(1+Math.floor(rnd()*8));if(v>1900&&v<2030)s.add(v)}wr=[...s].filter(v=>v!==y).map(String)}
+  else if(c.kind==='num'){const y=+c.t;const s=new Set([y]);let g=0;while(s.size<5&&g++<60){const v=y+(rnd()<.5?-1:1)*(1+Math.floor(rnd()*5));if(v>0)s.add(v)}wr=[...s].filter(v=>v!==y).map(String)}
+  else{
+    let pool=VOCAB.filter(v=>v.kind===c.kind&&!d.includes(v.t)&&!dupT(v.t,c.t)&&!it.mask.some(m=>m===v.t));
+    if(c.kind==='term'){const same=pool.filter(v=>v.c===it.c);pool=shuffle(same).slice(0,10).concat(shuffle(pool).slice(0,20))}
+    const seenT=[c.t];shuffle(pool).sort((a,b)=>Math.abs(a.t.length-c.t.length)-Math.abs(b.t.length-c.t.length)+(rnd()-.5)*3).forEach(v=>{if(wr.length<4&&!seenT.some(s=>dupT(s,v.t))){seenT.push(v.t);wr.push(v.t)}});
+  }
+  return mcQ(o,c.t,wr.slice(0,4));
+}
+defT({id:'cloze_mc',cat:'apply',e:'▭',name:'빈칸 (객관식)',desc:'설명 속 빈칸에 알맞은 말 고르기',w:2,ok:it=>cands(it).length>0,gen:it=>clozeBuild(it,false)});
+defT({id:'cloze_in',cat:'apply',e:'▭',name:'빈칸 (직접 입력)',desc:'빈칸에 들어갈 말을 직접 쓰기',w:1,typed:1,ok:it=>cands(it).length>0,gen:it=>clozeBuild(it,true)});
+defT({id:'cho',cat:'apply',e:'ㄱㄴ',name:'초성 퀴즈',desc:'초성 힌트 + 설명으로 키워드 쓰기',w:1,typed:1,ok:it=>{const n=normK(it.core).length;return n>=3&&n<=14&&(it.core.match(/[가-힣]/g)||[]).length>=3},gen(it){
+  return Object.assign(base('cho',it),{kind:'input',prompt:'초성과 설명을 보고 키워드를 쓰세요.',stem:maskHTML(it.d,it),pre:`<div class="cho">${esc(choOf(it.core))}</div>`,answers:it.al,hint:`${normK(it.core).length}글자 · 첫 글자 “${[...it.core.replace(/[^0-9가-힣a-zA-Z]/g,'')][0]}”`,ph:'키워드 입력 후 Enter'});}});
+defT({id:'first',cat:'time',e:'⏪',name:'먼저·나중 사건',desc:'4개 사건 중 가장 먼저/나중 고르기',ev:1,w:1,n:4,gen(evs){
+  const first=rnd()<.6;const sorted=evs.slice().sort(evCmp);const ans=first?sorted[0]:sorted[sorted.length-1];
+  return {type:'first',kind:'mc',tag:'연표',prompt:first?'다음 중 가장 먼저 일어난 사건은?':'다음 중 가장 나중에 일어난 사건은?',opts:shuffle(evs).map(e=>({t:e.n,ok:e===ans})),ansLabel:ans.n,
+    exp:sorted.map(e=>`${evDate(e)} — ${esc(e.n)}`).join('<br>')};}});
+defT({id:'order',cat:'time',e:'🔢',name:'연표 순서 배열',desc:'사건을 일어난 순서대로 눌러 배열',ev:1,w:1,n:5,gen(evs){
+  const sorted=evs.slice().sort(evCmp);
+  return {type:'order',kind:'order',tag:'연표',prompt:'일어난 순서대로 차례로 누르세요.',items:shuffle(evs),sorted,ansLabel:sorted.map(e=>e.n).join(' → '),exp:sorted.map(e=>`${evDate(e)} — ${esc(e.n)}`).join('<br>')};}});
+const MIX={id:'mix',cat:'mix',name:'모의고사 (유형 섞기)',desc:'모든 유형을 섞어서 풀기'};
+const ITYPES=Object.values(TY).filter(t=>!t.ev);
+const ETYPES=['first','order'];
+
+/* ---------- 범위 ---------- */
+function scopeItems(sc){
+  let a=ITEMS;
+  if(sc==='star')a=a.filter(x=>S.star[x.id]);
+  else if(sc==='wrong')a=a.filter(x=>S.wrong[x.id]);
+  else if(sc==='weak')a=a.filter(x=>lv(x.id)<3);
+  else if(sc==='pg')a=a.filter(x=>x.pages.some(p=>p>=UI.pg.from&&p<=UI.pg.to));
+  else if(sc[0]==='c')a=a.filter(x=>x.c===+sc.slice(1));
+  return a;
+}
+// 인물·단체만 고르면 연표 문제는 내지 않음
+function scopeEvents(sc){return (sc==='c1'||sc==='c3'||sc==='pg')?[]:EV}
+function scopeOptions(cur){
+  const sp=[['star',`★ 즐겨찾기 (${scopeItems('star').length})`],['wrong',`오답 노트 (${scopeItems('wrong').length})`],['weak',`미정복만 (${scopeItems('weak').length})`]];
+  return `<option value="all" ${cur==='all'?'selected':''}>전체 (${ITEMS.length}개)</option>`+
+   `<optgroup label="분류">`+CATS.map(c=>`<option value="c${c.id}" ${cur==='c'+c.id?'selected':''}>${c.n} (${scopeItems('c'+c.id).length})</option>`).join('')+`</optgroup>`+
+   `<optgroup label="교재 쪽수"><option value="pg" ${cur==='pg'?'selected':''}>쪽수 범위 지정 (${scopeItems('pg').length}개)</option></optgroup><optgroup label="내 목록">`+sp.map(([v,t])=>`<option value="${v}" ${cur===v?'selected':''}>${t}</option>`).join('')+`</optgroup>`;
+}
+const PGP=[[74,75],[76,81],[82,87],[88,91],[92,97],[98,99],[100,103],[104,105],[106,111]];
+function scopeBlock(bind,cur){
+  let h=`<select class="sel" style="width:100%" data-bind="${bind}">${scopeOptions(cur)}</select>`;
+  if(cur==='pg'){
+    const {from,to}=UI.pg;
+    const opt=v=>Array.from({length:PGMAX-PGMIN+1},(_,i)=>PGMIN+i).map(p=>`<option value="${p}" ${p===v?'selected':''}>${p}쪽</option>`).join('');
+    h+=`<div class="pgbox"><div class="row"><select class="sel" data-bind="pg.from" aria-label="시작 쪽">${opt(from)}</select><b>~</b><select class="sel" data-bind="pg.to" aria-label="끝 쪽">${opt(to)}</select></div>
+    <div class="chips">${PGP.map(([a,b])=>`<button data-act="pgset" data-a="${a}" data-b="${b}" class="${from===a&&to===b?'on':''}">${a}~${b}</button>`).join('')}<button data-act="pgset" data-a="${PGMIN}" data-b="${PGMAX}" class="${from===PGMIN&&to===PGMAX?'on':''}">전체</button></div>
+    <small>선택한 쪽수에 실린 키워드 ${scopeItems('pg').length}개에서 출제돼요. 여러 쪽에 걸친 키워드는 한 쪽이라도 범위에 들어오면 포함돼요. 연표 문제는 쪽수 정보가 없어 이 범위 모드에서는 나오지 않아요.</small></div>`;
+  }
+  return h;
+}
+function pickComparable(pool,n){
+  for(let t=0;t<40;t++){const c=[];for(const e of shuffle(pool)){if(c.every(x=>evCmp(x,e)!==0))c.push(e);if(c.length===n)break}if(c.length===n)return c}
+  return null;
+}
+function evTask(type,pool){
+  if(type==='year')return {type,ev:one(pool)};
+  const n=type==='order'?(rnd()<.5?4:5):4;const evs=pickComparable(pool,n);
+  return evs?{type,evs}:null;
+}
+function wpick(list){const tot=list.reduce((s,t)=>s+t.w,0);let r=rnd()*tot;for(const t of list){if((r-=t.w)<=0)return t}return list[0]}
+function mixTask(it,evp,allowTyped,evProb){
+  if(evp&&evp.length&&rnd()<(evProb==null?.18:evProb)){const t=evTask(one(ETYPES),evp);if(t)return t}
+  const ts=ITYPES.filter(t=>t.ok(it)&&(allowTyped||!t.typed));
+  return {type:wpick(ts).id,item:it};
+}
+function buildTasks(type,scope,count){
+  const tasks=[];
+  const items=scopeItems(scope),evp0=scopeEvents(scope),evp=evp0.length?evp0:(scope==='pg'?[]:EV);
+  if(type==='mix'){
+    if(!items.length)return [];
+    const n=count==='all'?Math.min(items.length,40):+count;
+    const picks=items.length>=n?sample(items,n):Array.from({length:n},()=>one(items));
+    picks.forEach(it=>tasks.push(mixTask(it,evp0,true)));
+  }else if(TY[type].ev){
+    const n=count==='all'?(type==='year'?Math.min(evp.length,40):15):+count;
+    for(let i=0;i<n;i++){const t=evTask(type,type==='year'&&n<=evp.length?evp[0]:evp);if(t)tasks.push(t)}
+    if(type==='year'){tasks.length=0;sample(evp,Math.min(n,evp.length)).forEach(e=>tasks.push({type,ev:e}))}
+  }else{
+    const pool=items.filter(TY[type].ok);
+    const n=count==='all'?pool.length:Math.min(+count,pool.length);
+    sample(pool,n).forEach(it=>tasks.push({type,item:it}));
+  }
+  return tasks.filter(Boolean);
+}
+function genQ(task){
+  const T=TY[task.type];
+  if(T.ev)return T.gen(T.id==='year'?task.ev:task.evs);
+  return T.gen(task.item);
+}
+
+/* ============================================================
+   진행·경험치
+   ============================================================ */
+const LVN=['입문','기초','탐구','숙련','정통','통달','석학','마스터'];
+function lvInfo(){const l=Math.min(8,1+Math.floor(S.xp/200));const into=l>=8?200:S.xp-(l-1)*200;return{l,n:LVN[l-1],pct:l>=8?100:Math.round(into/200*100),into,next:200}}
+function addXP(n){const b=lvInfo().l;S.xp+=n;const a=lvInfo().l;if(a>b)toast(`레벨 업 Lv.${a} ${LVN[a-1]}`);}
+function bumpDay(){
+  const t=ds();S.day[t]=(S.day[t]||0)+1;
+  if(S.last!==t){S.sd=(S.last===ds(new Date(Date.now()-864e5)))?S.sd+1:1;S.last=t}
+}
+function recItem(id,ok,first){
+  const k=String(id);S.seen[k]=1;const cur=S.lv[k]||0;
+  if(ok){if(first)S.lv[k]=Math.min(5,cur+1)}else S.lv[k]=Math.max(0,cur-2);
+  const w=S.wrong[k];
+  if(!ok)S.wrong[k]={n:(w?w.n:0)+1,ok:0,t:Date.now()};
+  else if(w&&first){w.ok++;if(w.ok>=2){delete S.wrong[k];S.cleared=(S.cleared||0)+1}}
+}
+const mastered=()=>ITEMS.filter(x=>lv(x.id)>=3).length;
+const seenCount=()=>ITEMS.filter(x=>S.seen[x.id]||lv(x.id)>0).length;
+
+/* ============================================================
+   UI 상태 · 렌더 도우미
+   ============================================================ */
+const UI={view:'home',
+  study:{tab:'list',cat:'all',filter:'all',cover:'none',q:''},
+  quiz:{type:'mc_k',scope:'all',count:'10',retry:true,timer:'0'},
+  games:{scope:'all',speed:'normal',atk:'60',pairs:'6'},
+  fc:{scope:'all',dir:'k2d',weak:true,n:'20'},
+  tl:{cover:false},pg:{from:74,to:111},prof:{f:'all'}};
+const NAV=[['home','홈','<svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>'],
+ ['study','학습','<svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/></svg>'],
+ ['quiz','퀴즈','<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>'],
+ ['games','게임','<svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'],
+ ['wrong','오답노트','<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'],
+ ['prof','프로필','<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>']];
+const seg=(key,opts,cur)=>`<div class="seg">${opts.map(([v,t])=>`<button data-act="set" data-k="${key}" data-v="${v}" class="${String(cur)===String(v)?'on':''}">${t}</button>`).join('')}</div>`;
+function ringSVG(pct,size,col){const r=size/2-8,c=2*Math.PI*r;return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--bg2)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col||'var(--red)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,pct/100))}"/></svg>`}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+function ask(msg,okText,cb){
+  const m=$('#modal');m.classList.remove('hidden');
+  m.innerHTML=`<div class="mbox"><h2 style="font-size:18px">${esc(msg)}</h2><div class="mbtns" style="margin-top:16px"><button class="btn pri" data-act="mok">${esc(okText)}</button><button class="btn" data-act="mclose">취소</button></div></div>`;
+  ask.cb=cb;
+}
+const closeModal=()=>{$('#modal').classList.add('hidden');$('#modal').innerHTML=''};
+
+/* ============================================================
+   뷰: 홈
+   ============================================================ */
+function rHome(){
+  const L=lvInfo(),tot=ITEMS.length,m=mastered(),sn=seenCount(),t=ds(),today=S.day[t]||0;
+  const pct=Math.min(100,Math.round(today/S.goal*100));
+  const acc=S.ans?Math.round(S.ok/S.ans*100):0;
+  const wn=Object.keys(S.wrong).length;
+  const dd=S.daily[t];
+  const spot=ITEMS[hash(t)%tot];
+  return `
+  ${DEVSNAP!==null?devPanel():''}
+  <div class="card hero">
+    <div><h1>대한민국의 발전</h1>
+      <div class="meta"><span class="pill fire">${S.sd||0}일 연속 학습</span><span class="pill">Lv.${L.l} ${L.n}</span>${titleChip()}<span class="pill">키워드 ${tot}개 · 연표 ${EV.length}건</span></div></div>
+    <div class="ringwrap">
+      <div class="ring">${ringSVG(pct,96)}<div class="c"><div><b>${today}</b><br><small>/ ${S.goal}문제</small></div></div></div>
+      <div class="grow"><div style="font-weight:700;font-size:14px">오늘의 목표 ${pct>=100?'달성':'진행 중'}</div>
+        <div style="font-size:12.5px;color:var(--ink3);margin:2px 0 8px">하루 목표 문제 수</div>
+        ${seg('home.goal',[[10,'10'],[20,'20'],[30,'30'],[50,'50']],S.goal)}</div>
+    </div>
+  </div>
+  <div class="sec">바로 시작</div>
+  <div class="grid2">
+    <button class="cta hot" data-act="daily"><span><b>오늘의 도전 ${dd?'· 완료':''}</b><small>${dd?`오늘 기록 ${dd.ok}/${dd.n} · 다시 풀기`:'매일 같은 10문제 · 보너스 경험치 +50'}</small></span></button>
+    <button class="cta" data-act="quick"><span><b>빠른 10문제</b><small>미정복 위주로 유형을 섞어 출제</small></span></button>
+    <button class="cta" data-act="quickwrong"><span><b>오답 복습 ${wn?`(${wn})`:''}</b><small>${wn?'틀린 키워드 복습':'오답 없음'}</small></span></button>
+    <button class="cta" data-act="go" data-v="games"><span><b>서바이벌 · 타임어택</b><small>목숨 3개로 연속 정답 도전</small></span></button>
+  </div>
+  <div class="sec">내 기록</div>
+  <div class="stats4">
+    <div class="stat"><b>${m}<small> / ${tot}</small></b><small>정복한 키워드</small></div>
+    <div class="stat"><b>${sn}</b><small>학습한 키워드</small></div>
+    <div class="stat"><b>${acc}%</b><small>누적 정답률</small></div>
+    <div class="stat"><b>${S.bestCombo}</b><small>최고 연속 정답</small></div>
+  </div>
+  <div class="sec">분류별 정복도 <small>레벨 3 이상 = 정복</small></div>
+  <div class="card">${CATS.map(c=>{const a=ITEMS.filter(x=>x.c===c.id),mm=a.filter(x=>lv(x.id)>=3).length,p=Math.round(mm/a.length*100);
+    return `<div class="urow"><div class="n" style="background:var(--c${c.id})">${c.n[0]}</div><b>${c.n}</b><div class="pc">${p}%</div><small>${mm}/${a.length}</small><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div>
+  <div class="sec">오늘의 키워드 <small>탭하면 뒤집혀요</small></div>
+  <div class="spot" data-act="spot"><div class="in"><div class="f"><b>${esc(spot.label)}</b><small>${CATN[spot.c]} · 탭하면 설명</small></div><div class="b">${esc(spot.d)}</div></div></div>
+  <p style="font-size:12px;color:var(--ink3);margin-top:22px">※ 스캔본 교과서를 정리한 자료라 연도·수치는 시험 전 교과서로 한 번 더 확인하세요.</p>`;
+}
+
+/* ============================================================
+   뷰: 학습
+   ============================================================ */
+function studyItems(){
+  const st=UI.study;const q=st.q.trim().toLowerCase();
+  return ITEMS.filter(x=>(st.cat==='all'||x.c===+st.cat)&&
+    (st.filter==='all'||(st.filter==='star'&&S.star[x.id])||(st.filter==='weak'&&lv(x.id)<3)||(st.filter==='done'&&lv(x.id)>=3))&&
+    (!q||x.label.toLowerCase().includes(q)||x.d.toLowerCase().includes(q)));
+}
+function listHTML(){
+  const st=UI.study,items=studyItems();
+  if(!items.length)return `<div class="empty"><b>표시할 키워드가 없어요</b>필터나 검색어를 바꿔 보세요.</div>`;
+  const byC={};items.forEach(x=>(byC[x.c]=byC[x.c]||[]).push(x));
+  const open=st.q.trim()?true:(UI.openAll!==false);
+  return `<div class="${st.cover==='desc'?'cov-d':st.cover==='term'?'cov-t':''}">`+Object.keys(byC).map(c=>{
+    const a=byC[c],isOpen=UI.openCat&&UI.openCat[c]!==undefined?UI.openCat[c]:open;
+    return `<details class="grp" data-cat="${c}" ${isOpen?'open':''}><summary><span class="tag c${c}">${CATN[c]}</span><small>${a.length}개</small></summary><div class="body">`+
+      a.map(x=>`<article class="kw c${x.c}" data-act="rv" data-id="${x.id}"><div class="h"><h4>${esc(x.label)}</h4><button class="star ${S.star[x.id]?'on':''}" data-act="star" data-id="${x.id}" aria-label="즐겨찾기">${S.star[x.id]?'★':'☆'}</button></div><p>${esc(x.d)}</p><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${lv(x.id)>=i?'f':''}"></i>`).join('')}</div><small class="pgn">교재 ${esc(x.pg)}</small></article>`).join('')+`</div></details>`}).join('')+`</div>`;
+}
+const FC={active:false,deck:[],i:0,flip:false,know:0,total:0};
+function rStudy(){
+  const st=UI.study;
+  let h=`<div class="vh"><h1>학습</h1><p>키워드 목록 · 플래시카드 · 연표</p></div>
+  <div class="ctl">${seg('study.tab',[['list','키워드 목록'],['flash','플래시카드'],['time','연표']],st.tab)}</div>`;
+  if(st.tab==='list'){
+    h+=`<div class="ctl">${seg('study.cat',[['all','전체'],...CATS.map(c=>[c.id,c.n])],st.cat)}</div>
+    <div class="ctl"><input class="inp grow" style="min-width:160px" id="stq" placeholder="키워드·설명 검색" value="${esc(st.q)}" autocomplete="off">
+      <select class="sel" data-bind="study.filter"><option value="all" ${st.filter==='all'?'selected':''}>전체 보기</option><option value="star" ${st.filter==='star'?'selected':''}>★ 즐겨찾기</option><option value="weak" ${st.filter==='weak'?'selected':''}>미정복만</option><option value="done" ${st.filter==='done'?'selected':''}>정복한 것</option></select>
+      <select class="sel" data-bind="study.cover"><option value="none" ${st.cover==='none'?'selected':''}>가리기 없음</option><option value="desc" ${st.cover==='desc'?'selected':''}>설명 가리기 (탭하면 보임)</option><option value="term" ${st.cover==='term'?'selected':''}>키워드 가리기 (탭하면 보임)</option></select>
+      <button class="btn sm" data-act="openall" data-v="1">모두 펼치기</button><button class="btn sm" data-act="openall" data-v="0">모두 접기</button></div>
+    <div id="stlist">${listHTML()}</div>`;
+  }else if(st.tab==='flash'){
+    h+=FC.active?fcHTML():`<div class="card fcwrap"><h3 style="margin-bottom:12px">플래시카드 설정</h3>
+      <span class="lab">범위</span><div style="margin-bottom:12px">${scopeBlock('fc.scope',UI.fc.scope)}</div>
+      <span class="lab">카드 방향</span><div style="margin-bottom:12px">${seg('fc.dir',[['k2d','키워드 → 설명'],['d2k','설명 → 키워드']],UI.fc.dir)}</div>
+      <span class="lab">카드 수</span><div style="margin-bottom:12px">${seg('fc.n',[['10','10'],['20','20'],['40','40'],['all','전체']],UI.fc.n)}</div>
+      <label class="chk" style="margin-bottom:16px"><input type="checkbox" data-bind="fc.weak" ${UI.fc.weak?'checked':''}> 약한 카드(정복도 낮은 순) 먼저</label>
+      <button class="btn pri block" data-act="fcstart">카드 학습 시작</button>
+      <p style="font-size:12.5px;color:var(--ink3);margin-top:12px">카드를 탭하면 뒤집혀요. “알아요”는 정복도를 올리고, “몰라요”는 곧 다시 나옵니다.</p></div>`;
+  }else{
+    const evs=EV.slice().sort(evSort);
+    h+=`<div class="ctl">
+      <label class="chk"><input type="checkbox" data-bind="tl.cover" ${UI.tl.cover?'checked':''}> 날짜 가리기 (탭하면 보임)</label></div>
+      <div class="card ${UI.tl.cover?'cov-y':''}"><div class="tline">${evs.map(e=>`<div class="ev" data-act="rv"><span class="dt">${evDate(e)}</span><span class="nm">${esc(e.n)}</span></div>`).join('')}</div></div>
+      <p style="font-size:12px;color:var(--ink3);margin-top:12px">※ ‘연표 정리(87쪽)’ 19건과 본문에 나온 연도·날짜를 합친 ${EV.length}건이에요. 월·일이 없는 사건은 연도만 표시돼요.</p>`;
+  }
+  return h;
+}
+function fcHTML(){
+  const id=FC.deck[FC.i];if(id==null)return fcDone();
+  const it=ITEMS[id],k2d=UI.fc.dir==='k2d';
+  const front=k2d?`<h2>${esc(it.label)}</h2><small>${CATN[it.c]} · ${esc(it.pg)}</small>`:`<p>${maskHTML(it.d,it)}</p><small>어떤 키워드일까요? 탭하여 확인</small>`;
+  const back=k2d?`<p>${esc(it.d)}</p>`:`<h2>${esc(it.label)}</h2><p style="font-size:14px;color:var(--ink2);margin-top:8px">${esc(it.d)}</p>`;
+  return `<div class="fcwrap"><div class="row" style="justify-content:space-between"><b style="font-size:14px">${FC.total-FC.deck.length+FC.i+1>FC.total?FC.total:Math.min(FC.total,FC.done+1)} / ${FC.total}</b><button class="btn sm" data-act="fcend">그만하기</button></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${Math.round(FC.done/FC.total*100)}%"></i></div>
+    <div class="fc ${FC.flip?'flip':''}" data-act="fcflip"><div class="in"><div class="face front">${front}</div><div class="face back">${back}<small>${CATN[it.c]}</small></div></div></div>
+    ${FC.flip?`<div class="rate"><button class="a" data-act="fcrate" data-v="0">몰라요<br><small>곧 다시</small></button><button class="b" data-act="fcrate" data-v="1">헷갈려요<br><small>나중에</small></button><button class="c" data-act="fcrate" data-v="2">알아요<br><small>정복도 +2</small></button></div>`:`<div style="text-align:center;color:var(--ink3);font-size:13px">카드를 탭하면 뒤집혀요 (스페이스바)</div>`}</div>`;
+}
+function fcDone(){return `<div class="card fcwrap" style="text-align:center"><div class="stamp">완</div><h2 style="margin-bottom:6px">카드 학습 완료</h2><p style="color:var(--ink2);margin-bottom:16px">${FC.total}장 중 ${FC.know}장을 바로 알았어요.</p><div class="mbtns"><button class="btn pri" data-act="fcstart">같은 설정으로 다시</button><button class="btn" data-act="fcend">설정으로 돌아가기</button></div></div>`}
+
+/* ============================================================
+   뷰: 퀴즈 로비
+   ============================================================ */
+function rQuiz(){
+  const q=UI.quiz;const cat={basic:'기본 · 키워드',apply:'응용',time:'연표',mix:'실전'};
+  const groups=['basic','apply','time'].map(c=>`<div class="tcat">${cat[c]}</div><div class="tgrid">`+Object.values(TY).filter(t=>t.cat===c).map(t=>`<button class="tc ${q.type===t.id?'on':''}" data-act="set" data-k="quiz.type" data-v="${t.id}"><b>${t.name}</b><small>${t.desc}</small></button>`).join('')+`</div>`).join('');
+  return `<div class="vh"><h1>퀴즈</h1><p>유형과 범위를 고르세요. 틀린 문제는 맞힐 때까지 다시 나와요.</p></div>
+  <div class="tgrid"><button class="tc ${q.type==='mix'?'on':''}" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0" data-act="set" data-k="quiz.type" data-v="mix"><span><b>${MIX.name}</b><br><small>${MIX.desc} (객관식·O/X·빈칸·초성·연표 등)</small></span></button></div>
+  ${groups}
+  <div class="sec">출제 설정</div>
+  <div class="card grid2" style="gap:14px">
+    <div style="grid-column:1/-1"><span class="lab">범위</span>${scopeBlock('quiz.scope',q.scope)}</div>
+    <div><span class="lab">문제 수</span>${seg('quiz.count',[['10','10'],['20','20'],['30','30'],['all','전체']],q.count)}</div>
+    <div><span class="lab">문제당 제한 시간</span>${seg('quiz.timer',[['0','없음'],['3.5','3.5초'],['5','5초'],['15','15초'],['30','30초']],q.timer)}</div>
+    <div style="display:flex;align-items:flex-end"><label class="chk"><input type="checkbox" data-bind="quiz.retry" ${q.retry?'checked':''}> 틀린 문제는 맞힐 때까지 다시 출제</label></div>
+  </div>
+  <div class="startbar"><button class="btn pri" data-act="startquiz">${q.type==='mix'?MIX.name:TY[q.type].name} 시작</button></div>`;
+}
+
+/* ============================================================
+   뷰: 게임
+   ============================================================ */
+function rGames(){
+  const g=UI.games;
+  return `<div class="vh"><h1>게임</h1><p>출제 범위는 모든 게임에 공통 적용돼요.</p></div>
+  <div class="card" style="margin-bottom:14px"><span class="lab">출제 범위</span>${scopeBlock('games.scope',g.scope)}</div>
+  <div class="grid2">
+    <div class="card gcard"><div class="top"><div><h3>서바이벌</h3><p>목숨 3개 · 시간 안에 풀고 콤보를 쌓아요</p></div></div>
+      <div><span class="lab">속도</span>${seg('games.speed',[['easy','여유 20초'],['normal','보통 12초'],['fast','빠름 7초']],g.speed)}</div>
+      <div class="best">최고 점수 ${S.bsurv}점</div><button class="btn pri" data-act="gsurv">시작</button></div>
+    <div class="card gcard"><div class="top"><div><h3>타임어택</h3><p>정답 +1초, 오답 −3초 · 제한 시간 동안 최다 정답</p></div></div>
+      <div><span class="lab">제한 시간</span>${seg('games.atk',[['45','45초'],['60','60초'],['90','90초']],g.atk)}</div>
+      <div class="best">최고 ${S.batk}문제</div><button class="btn pri" data-act="gatk">시작</button></div>
+    <div class="card gcard"><div class="top"><div><h3>카드 짝 맞추기</h3><p>키워드 카드와 설명 카드를 뒤집어 짝을 찾아요</p></div></div>
+      <div><span class="lab">짝 수</span>${seg('games.pairs',[['6','6쌍'],['8','8쌍'],['10','10쌍']],g.pairs)}</div>
+      <div class="best">최소 ${S.bmatch[g.pairs]?S.bmatch[g.pairs]+'번':'기록 없음'}</div><button class="btn pri" data-act="gmatch">시작</button></div>
+    <div class="card gcard"><div class="top"><div><h3>오늘의 도전</h3><p>날짜마다 고정된 10문제 · 하루 한 번 보너스 경험치</p></div></div>
+      <div class="best">${S.daily[ds()]?`오늘 ${S.daily[ds()].ok}/${S.daily[ds()].n} 완료`:'아직 도전 전이에요'}</div><button class="btn ind" data-act="daily">도전하기</button></div>
+  </div>`;
+}
+
+/* ============================================================
+   뷰: 오답 노트
+   ============================================================ */
+function rWrong(){
+  const ids=Object.keys(S.wrong).filter(i=>ITEMS[+i]).sort((a,b)=>S.wrong[b].n-S.wrong[a].n||S.wrong[b].t-S.wrong[a].t);
+  let h=`<div class="vh"><h1>오답 노트</h1><p>틀린 키워드가 모입니다. 두 번 맞히면 자동으로 빠져요.</p></div>`;
+  if(!ids.length)return h+`<div class="card empty"><b>오답 노트가 비어 있어요</b>퀴즈에서 틀린 문제가 여기에 쌓입니다.</div>`;
+  h+=`<div class="ctl"><button class="btn pri" data-act="quickwrong">오답 복습 시작 (${Math.min(ids.length,10)}문제)</button><button class="btn" data-act="wrclear">전체 비우기</button></div><div class="wr">`;
+  h+=ids.map(id=>{const it=ITEMS[id],w=S.wrong[id];return `<article class="kw c${it.c}"><div class="h"><h4>${esc(it.label)}</h4><button class="star ${S.star[id]?'on':''}" data-act="star" data-id="${id}">${S.star[id]?'★':'☆'}</button></div><p>${esc(it.d)}</p>
+    <div class="meta"><span class="tag c${it.c}">${CATN[it.c]}</span><span>${w.n}회 오답</span><span>${2-w.ok}회 더 맞히면 삭제</span><span class="grow"></span><button class="btn sm" data-act="wrdel" data-id="${id}">삭제</button></div></article>`}).join('')+`</div>`;
+  return h;
+}
+
+/* ============================================================
+   렌더 / 네비
+   ============================================================ */
+function chrome(){
+  const L=lvInfo();
+  const nav=NAV.map(([k,t,svg])=>`<button class="${UI.view===k?'on':''}" data-act="go" data-v="${k}">${svg}<span>${t}</span>${k==='wrong'&&Object.keys(S.wrong).length?`<span class="badge">${Object.keys(S.wrong).length}</span>`:''}</button>`).join('');
+  $('#railNav').innerHTML=nav;$('#dock').innerHTML=nav;
+  $('#railLv').innerHTML=`<b>Lv.${L.l} ${L.n}${DEVSNAP!==null?' · DEV':''}</b><small>${S.xp} XP · 정복 ${mastered()}/${ITEMS.length}</small><div class="bar"><i style="width:${L.pct}%"></i></div>`;
+  $('#topLv').textContent=`Lv.${L.l} ${L.n}`+(DEVSNAP!==null?' · DEV':'');
+}
+function render(){
+  const y=window.scrollY;
+  $('#main').innerHTML=({home:rHome,study:rStudy,quiz:rQuiz,games:rGames,wrong:rWrong,prof:rProfile})[UI.view]();
+  chrome();window.scrollTo(0,y);
+}
+function go(v){UI.view=v;if(v!=='study')FC.active=false;render();window.scrollTo(0,0)}
+
+/* ============================================================
+   플레이 엔진
+   ============================================================ */
+let P=null,TM=null;
+function stopTimer(){if(TM){clearInterval(TM);TM=null}}
+function openPlay(){$('#play').classList.remove('hidden');document.body.classList.add('noscroll')}
+function closePlay(){M=null;stopTimer();clearInterval(openPlay.mt);P=null;$('#play').classList.add('hidden');$('#play').innerHTML='';document.body.classList.remove('noscroll');closeModal();render()}
+function shell(){
+  $('#play').innerHTML=`<div class="ptop"><button class="x" data-act="pquit" aria-label="닫기">✕</button><div class="track"><div class="bar"><i id="pbar" style="width:0%"></i></div></div><div class="hud" id="phud"></div></div><div class="tbar hidden" id="ptb"><i id="ptbi"></i></div><div class="pbody" id="pbody"></div><div class="pfoot" id="pfoot"></div>`;
+}
+function startRun(cfg){
+  if(!cfg.tasks.length&&cfg.mode!=='survival'&&cfg.mode!=='attack'){toast(UI.quiz.scope==='pg'&&TY[UI.quiz.type]&&TY[UI.quiz.type].ev?'연표 문제는 쪽수 범위에서 출제되지 않아요':'해당 범위에 출제할 문제가 없어요');return}
+  P=Object.assign({i:0,total:cfg.tasks?cfg.tasks.length:0,first:0,done:0,log:[],lives:3,combo:0,maxCombo:0,score:0,xp:0,start:Date.now(),locked:true,committed:false},{cfg,mode:cfg.mode,tasks:cfg.tasks||[]});
+  if(cfg.mode==='attack')P.left=cfg.sec;
+  shell();openPlay();
+  if(cfg.mode==='attack'){TM=setInterval(()=>{if(!P)return;P.left-=.1;updHud();if(P.left<=0)finish()},100)}
+  nextQ();
+}
+function survTask(){
+  const it=one(scopeItems(P.cfg.scope).length?scopeItems(P.cfg.scope):ITEMS);
+  return mixTask(it,scopeEvents(P.cfg.scope),P.cfg.speed!=='fast',.12);
+}
+function atkTask(){
+  const pool=scopeItems(P.cfg.scope).length?scopeItems(P.cfg.scope):ITEMS;const it=one(pool);
+  const ts=ITYPES.filter(t=>!t.typed&&t.ok(it));return {type:wpick(ts).id,item:it};
+}
+function nextQ(){
+  if(!P)return;stopTimer2();
+  let task;
+  if(P.mode==='survival')task=survTask();
+  else if(P.mode==='attack')task=atkTask();
+  else{if(P.i>=P.tasks.length)return finish();task=P.tasks[P.i]}
+  P.task=task;P.q=task.q||(task.q=genQ(task));P.locked=false;P.committed=false;P.seq=[];P.hinted=false;P.t0=Date.now();
+  paintQ();
+  const tsec=qTimeLimit();if(tsec)startQTimer(tsec);
+}
+let QT=null;
+function stopTimer2(){if(QT){clearInterval(QT);QT=null}const tb=$('#ptb');if(tb&&P&&P.mode!=='attack')tb.classList.add('hidden')}
+function qTimeLimit(){
+  if(P.mode==='attack')return 0;
+  let s=0;
+  if(P.mode==='survival')s={easy:20,normal:12,fast:7}[P.cfg.speed];
+  else if(P.cfg.timer)s=+P.cfg.timer;
+  if(!s)return 0;
+  const k=P.q.kind,r1=x=>Math.round(x*10)/10;return k==='input'?r1(s*2.2):k==='order'?r1(s*2.5):(s>=10&&P.q.stem&&P.q.stem.length>260?r1(s*1.4):s);
+}
+function startQTimer(sec){
+  const tb=$('#ptb'),bi=$('#ptbi');tb.classList.remove('hidden');
+  let left=sec*1000;const t0=Date.now();
+  QT=setInterval(()=>{if(!P||P.locked){return}left=sec*1000-(Date.now()-t0);bi.style.width=Math.max(0,left/(sec*10))+'%';bi.className=left<sec*300?'low':'';
+    if(left<=0){stopTimer2();timeUp()}},100);
+}
+function timeUp(){
+  if(!P||P.locked)return;
+  if(P.q.kind==='input'){P.q._timeout=true}
+  commit(false,'시간 초과');
+}
+function updHud(){
+  const h=$('#phud'),bar=$('#pbar');if(!P||!h)return;
+  if(P.mode==='survival'){h.innerHTML=`<span style="color:var(--red)">${'♥'.repeat(P.lives)}${'♡'.repeat(3-P.lives)}</span><span>콤보 ${P.combo}</span><span>${P.score}점</span>`;bar.style.width='100%'}
+  else if(P.mode==='attack'){h.innerHTML=`<span style="color:${P.left<10?'var(--red)':'inherit'}">${Math.max(0,P.left).toFixed(1)}초</span><span>${P.done}문제</span>`;bar.style.width=Math.max(0,P.left/P.cfg.sec*100)+'%'}
+  else{const n=Math.min(P.i+1,P.tasks.length);h.innerHTML=`<span>${P.task&&P.task.retry?'복습 ':''}${n}/${P.tasks.length}</span>${P.combo>1?`<span>콤보 ${P.combo}</span>`:''}`;bar.style.width=Math.round(P.i/P.tasks.length*100)+'%'}
+}
+function paintQ(){
+  const q=P.q;updHud();
+  let h=`<div class="qmeta"><span class="tag c${q.c||0}">${esc(q.tag)}</span><span class="qt">${esc(TY[q.type].name)}</span>${P.task.retry?'<span class="tag re">복습</span>':''}</div><h2 class="qprompt">${esc(q.prompt)}</h2>`;
+  if(q.pre)h+=q.pre;
+  if(q.stem)h+=`<div class="qstem" id="qstem">${q.stem}</div>`;
+  if(q.kind==='mc')h+=`<div class="opts">`+q.opts.map((o,i)=>`<button class="opt" data-act="pick" data-i="${i}"><i>${'①②③④⑤⑥'[i]}</i><span>${esc(o.t)}</span></button>`).join('')+`</div>`;
+  else if(q.kind==='ox')h+=`<div class="oxrow"><button class="ox o" data-act="pick" data-i="0">O<small>맞아요</small></button><button class="ox x" data-act="pick" data-i="1">X<small>틀려요</small></button></div>`;
+  else if(q.kind==='input')h+=`<div class="ansrow"><input id="ain" class="inp" placeholder="${esc(q.ph||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" data-act="submit">확인</button></div><div class="hintline" id="hint"><button class="btn sm ghost" data-act="hint">힌트 보기</button></div>`;
+  else if(q.kind==='order')h+=`<div class="ord" id="ord">${q.items.map((e,i)=>`<button data-act="ordpick" data-i="${i}"><span class="no"></span><span>${esc(e.n)}</span></button>`).join('')}</div><div class="fbtn"><button class="btn" data-act="ordreset">초기화</button><button class="btn pri" data-act="ordsubmit" id="ordgo" disabled>확인</button></div>`;
+  $('#pbody').innerHTML=h;$('#pfoot').innerHTML='';$('#pbody').scrollTop=0;
+  const ai=$('#ain');if(ai){setTimeout(()=>ai.focus(),50)}
+}
+function submitInput(){
+  if(!P||P.locked)return;const q=P.q,v=normK($('#ain').value);if(!v)return;
+  const ok=q.answers.includes(v);
+  if(ok)return commit(true);
+  P.locked=true;stopTimer2();P.pending=true;$('#ain').disabled=true;
+  const manual=P.mode==='quiz'||P.mode==='daily';
+  showFB(false,'오답',manual);
+}
+function pick(i){
+  if(!P||P.locked)return;const q=P.q;const ok=q.opts[i].ok;
+  P.locked=true;stopTimer2();
+  const btns=[...document.querySelectorAll('#pbody .opt,#pbody .ox')];
+  btns.forEach((b,j)=>{b.disabled=true;if(q.opts[j].ok)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});
+  commit(ok,null,true);
+}
+function commit(ok,note,already){
+  if(!P||P.committed)return;P.committed=true;P.locked=true;stopTimer2();
+  const q=P.q,first=!P.task.retry;
+  if(q.kind==='input'){const ai=$('#ain');if(ai)ai.disabled=true}
+  if(q.itemId!=null)recItem(q.itemId,ok,first);
+  S.ans++;if(ok)S.ok++;bumpDay();
+  if(new Date().getHours()<5)S.night=(S.night||0)+1;
+  if(ok&&P.mode==='quiz'&&+P.cfg.timer>0&&+P.cfg.timer<=5)S.fast=(S.fast||0)+1;
+  {const d=new Date();if(d.getHours()===3)S.h3=(S.h3||0)+1;
+   const dk=(d.getMonth()+1)+'-'+d.getDate();if(dk==='3-1'||dk==='8-15'||dk==='4-19'){S.md=S.md||{};S.md[dk]=1}
+   S.ty=S.ty||{};if(q.type)S.ty[q.type]=1;
+   if(ok){S.ws=0;if(P.t0&&Date.now()-P.t0<1200&&q.kind!=='input')S.blink=(S.blink||0)+1}else{S.ws=(S.ws||0)+1;S.bws=Math.max(S.bws||0,S.ws)}}
+  P.log.push({label:q.ansLabel,ok:ok&&first,first,type:q.type,id:q.itemId});
+  if(ok){P.combo++;P.maxCombo=Math.max(P.maxCombo,P.combo);S.bestCombo=Math.max(S.bestCombo,P.combo);
+    const gain=first?(P.hinted?5:10)+Math.min(P.combo,5):3;P.xp+=gain;addXP(gain);if(first){P.first++;}P.done++;
+    if(P.mode==='survival'){P.score+=10+Math.min(P.combo,10)*2;if(P.lives===3&&P.done>=30)S.flawless=1}
+    if(P.mode==='attack'){P.left=Math.min(P.cfg.sec+30,P.left+1)}
+  }else{P.combo=0;
+    if(P.mode==='survival')P.lives--;
+    if(P.mode==='attack')P.left-=3;
+    if((P.mode==='quiz'||P.mode==='daily'&&false)&&P.cfg.retry)P.tasks.push(Object.assign({},P.task,{q:null,retry:true}));
+  }
+  persist();checkAch();chrome();updHud();
+  if(q.kind==='order')paintOrderResult(ok);
+  if(q.type==='cloze_mc'||q.type==='cloze_in'){const s=$('#qstem');if(s)s.innerHTML=q.revealed}
+  if(P.mode==='attack'){
+    const P0=P;setTimeout(()=>{if(P===P0&&P.left>0)advance()},ok?350:700);return;
+  }
+  if(P.mode==='survival'&&ok){const P0=P;setTimeout(()=>{if(P===P0&&P.q===q)advance()},650);return}
+  showFB(ok,note,false,true);
+}
+function showFB(ok,note,manual,committed){
+  const q=P.q;
+  const lastLife=P.mode==='survival'&&P.lives<=0;
+  let h=`<div class="fb ${ok?'ok':'bad'}"><div class="v">${ok?'✔ 정답':'✘ '+(note||'오답')}</div>${ok?'':`<div class="ans">정답: ${esc(q.ansLabel)}</div>`}<div class="ex">${q.exp}</div></div>`;
+  if(!committed){ // 입력형 오답 → 자체 채점 허용
+    h+=`<div class="fbtn">${manual?'<button class="btn" data-act="override">내 답이 맞아요</button>':''}<button class="btn pri" data-act="nextwrong">다음 →</button></div>`;
+  }else{
+    h+=`<div class="fbtn">${q.itemId!=null?`<button class="btn" data-act="starq">${S.star[q.itemId]?'★':'☆'} 즐겨찾기</button>`:''}<button class="btn pri" data-act="next">${lastLife?'결과 보기':'다음 →'}</button></div>`;
+  }
+  $('#pfoot').innerHTML=h;
+  if(!committed){const s=$('#qstem');if(s&&q.revealed)s.innerHTML=q.revealed}
+}
+function advance(){
+  if(!P)return;
+  if(P.mode==='survival'&&P.lives<=0)return finish();
+  if(P.mode==='attack'){if(P.left<=0)return finish();return nextQ()}
+  P.i++;nextQ();
+}
+function paintOrderResult(ok){
+  const q=P.q,btns=[...document.querySelectorAll('#ord button')];
+  btns.forEach(b=>b.disabled=true);
+  btns.forEach((b,i)=>{const e=q.items[i];const pos=P.seq.indexOf(i);const right=q.sorted.indexOf(e);b.classList.add(pos===right?'good':'bad');b.insertAdjacentHTML('beforeend',`<span class="dt">${right+1}번째 · ${evDate(e)}</span>`)});
+  const g=$('#ordgo');if(g)g.parentElement.classList.add('hidden');
+}
+function finish(){
+  if(!P)return;stopTimer();stopTimer2();
+  const mode=P.mode,tot=P.log.filter(l=>l.first).length||0,firstOK=P.log.filter(l=>l.first&&l.ok).length;
+  const secs=Math.round((Date.now()-P.start)/1000);
+  let title='퀴즈 완료',stamp='',xpb=0;
+  const pct=tot?Math.round(firstOK/tot*100):0;
+  if(mode==='survival'){title='서바이벌 종료';const nb=P.score>S.bsurv;if(nb)S.bsurv=P.score;stamp=nb?'신':'終'}
+  else if(mode==='attack'){title='타임어택 종료';const nb=P.done>S.batk;if(nb)S.batk=P.done;stamp=nb?'신':'終'}
+  else{stamp=pct>=90?'甲':pct>=75?'乙':pct>=60?'丙':'丁';
+    if(mode==='daily'){const t=ds();if(!S.daily[t]){xpb=50;addXP(50)}S.daily[t]={ok:firstOK,n:tot};title='오늘의 도전 완료'}}
+  if(mode==='quiz'||mode==='daily'){S.qn=(S.qn||0)+1;if(tot>=10&&firstOK===tot){S.perfect=(S.perfect||0)+1;if(mode==='quiz'&&+P.cfg.timer===3.5)S.ultra=1}if(mode==='quiz'&&P.cfg.scope==='pg')S.pgq=(S.pgq||0)+1}
+  persist();checkAch();
+  const wrongs=P.log.filter(l=>l.first&&!l.ok);
+  const body=mode==='survival'?`<div class="res3"><div><b>${P.score}</b><small>점수</small></div><div><b>${P.done}</b><small>맞힌 문제</small></div><div><b>${P.maxCombo}</b><small>최고 콤보</small></div></div>`
+    :mode==='attack'?`<div class="res3"><div><b>${P.done}</b><small>맞힌 문제</small></div><div><b>${P.log.length}</b><small>푼 문제</small></div><div><b>${P.maxCombo}</b><small>최고 콤보</small></div></div>`
+    :`<div class="res3"><div><b>${firstOK}/${tot}</b><small>첫 시도 정답</small></div><div><b>${pct}%</b><small>정답률</small></div><div><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><small>소요 시간</small></div></div>`;
+  const cfg=P.cfg;P.finished=true;
+  $('#modal').classList.remove('hidden');
+  $('#modal').innerHTML=`<div class="mbox"><div class="stamp">${stamp}</div><h2>${title}</h2><p style="text-align:center;color:var(--ink2);font-size:14px">획득 경험치 +${P.xp+xpb} XP${xpb?' (보너스 포함)':''}</p>${body}
+    ${wrongs.length?`<span class="lab">처음에 틀린 문제 ${wrongs.length}개</span><div class="wlist">${wrongs.map(w=>`<div>${esc(w.label)}</div>`).join('')}</div>`:'<p style="text-align:center;margin:6px 0 14px">모두 한 번에 맞혔어요.</p>'}
+    <div class="mbtns"><button class="btn pri" data-act="again">다시 하기</button>${wrongs.length&&(mode==='quiz'||mode==='daily')?'<button class="btn" data-act="reviewwrong">틀린 문제만 다시</button>':''}<button class="btn" data-act="pclose">닫기</button></div></div>`;
+}
+
+/* ---------- 게임: 짝 맞추기 ---------- */
+let M=null;
+function startMatch(){
+  const n=+UI.games.pairs;
+  let pool=scopeItems(UI.games.scope).filter(x=>x.short.length>=8);if(pool.length<n)pool=ITEMS.filter(x=>x.short.length>=8);
+  const picks=sample(pool,n);
+  const cards=shuffle(picks.flatMap(it=>[{id:it.id,side:'k',t:it.label},{id:it.id,side:'c',t:maskPlain(it.short,it)}]));
+  M={cards:cards.map(c=>Object.assign(c,{up:false,done:false})),open:[],moves:0,matched:0,pairs:n,lock:false,start:Date.now()};
+  P={mode:'match',log:[],locked:true,xp:0};
+  shell();openPlay();paintMatch();
+  openPlay.mt=setInterval(()=>{if(M&&P&&P.mode==='match')updMatchHud()},500);
+}
+function updMatchHud(){const h=$('#phud');if(!h||!M)return;const s=Math.floor((Date.now()-M.start)/1000);h.innerHTML=`<span>${M.matched}/${M.pairs}쌍</span><span>${M.moves}번</span><span>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`;$('#pbar').style.width=Math.round(M.matched/M.pairs*100)+'%'}
+function paintMatch(){
+  if(!M||!$('#pbody'))return;
+  $('#pbody').innerHTML=`<h2 class="qprompt" style="text-align:center">키워드와 설명 카드를 짝지어 보세요</h2><div class="mgrid ${M.pairs>=8?'c4':''}">${M.cards.map((c,i)=>`<button class="mc ${c.side} ${c.up?'up':''} ${c.done?'done':''}" data-act="mflip" data-i="${i}"><span>${esc(c.t)}</span></button>`).join('')}</div>`;
+  updMatchHud();
+}
+function mflip(i){
+  if(!M||M.lock)return;const c=M.cards[i];if(c.up||c.done)return;
+  c.up=true;M.open.push(i);paintMatch();
+  if(M.open.length===2){
+    M.moves++;const [a,b]=M.open,A=M.cards[a],B=M.cards[b];
+    if(A.id===B.id&&A.side!==B.side){A.done=B.done=true;A.up=B.up=false;M.open=[];M.matched++;S.seen[A.id]=1;persist();paintMatch();
+      if(M.matched===M.pairs){const M0=M;setTimeout(()=>{if(M===M0)matchWin()},500)}}
+    else{M.lock=true;paintMatch();
+      document.querySelectorAll('.mc.up').forEach(e=>e.classList.add('bad'));
+      const M0=M;setTimeout(()=>{if(M!==M0)return;A.up=B.up=false;M.open=[];M.lock=false;paintMatch()},950)}
+  }else updMatchHud();
+}
+function matchWin(){
+  if(!M)return;const mv=M.moves,secs=Math.round((Date.now()-M.start)/1000),n=M.pairs;
+  const stars=mv<=n*1.5?3:mv<=n*2.3?2:1;const nb=!S.bmatch[n]||mv<S.bmatch[n];if(nb)S.bmatch[n]=mv;
+  const xp=15+n*2+stars*5;addXP(xp);bumpDay();persist();checkAch();clearInterval(openPlay.mt);chrome();
+  $('#modal').classList.remove('hidden');
+  $('#modal').innerHTML=`<div class="mbox"><div class="stamp">${'★'.repeat(stars)}</div><h2>모든 짝을 찾았어요</h2><p style="text-align:center;color:var(--ink2);font-size:14px">${nb?'최소 이동 신기록 · ':''}+${xp} XP</p><div class="res3"><div><b>${mv}</b><small>이동 횟수</small></div><div><b>${n}</b><small>짝</small></div><div><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><small>소요 시간</small></div></div><div class="mbtns"><button class="btn pri" data-act="again">새 판 시작</button><button class="btn" data-act="pclose">닫기</button></div></div>`;
+}
+
+/* ============================================================
+   런 시작 함수들
+   ============================================================ */
+function startQuiz(extra){
+  const q=UI.quiz;const tasks=buildTasks(q.type,q.scope,q.count);
+  startRun(Object.assign({mode:'quiz',tasks,retry:q.retry,timer:q.timer,scope:q.scope,rerun:()=>startQuiz(extra)},extra||{}));
+}
+function startDaily(){
+  const t=ds(),old=R;R=mulberry(hash('daily-'+t));
+  const picks=sample(ITEMS,10),tasks=[];
+  picks.forEach((it,i)=>{tasks.push(i%5===4?(evTask(one(ETYPES),EV)||mixTask(it,null,true)):mixTask(it,null,true))});
+  tasks.forEach(tk=>{tk.q=genQ(tk)});R=old;
+  startRun({mode:'daily',tasks,retry:false,timer:'0',rerun:startDaily});
+}
+function quickWrong(){
+  const ids=Object.keys(S.wrong).map(Number).filter(i=>ITEMS[i]);if(!ids.length){toast('오답 노트가 비어 있어요');return}
+  const picks=sample(ids,Math.min(10,ids.length)).map(i=>ITEMS[i]);
+  startRun({mode:'quiz',tasks:picks.map(it=>mixTask(it,null,true)),retry:true,timer:'0',rerun:quickWrong});
+}
+function quickMix(){
+  const weak=ITEMS.filter(x=>lv(x.id)<3);const pool=weak.length>=10?weak:ITEMS;
+  startRun({mode:'quiz',tasks:sample(pool,10).map(it=>mixTask(it,EV,true)),retry:true,timer:'0',rerun:quickMix});
+}
+
+/* ============================================================
+   이벤트
+   ============================================================ */
+const ACT={
+  go:t=>go(t.dataset.v),
+  theme:()=>{const cur=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');S.theme=cur==='dark'?'light':'dark';S.tg=(S.tg||0)+1;applyTheme();persist();checkAch()},
+  set:t=>{const [g,k]=t.dataset.k.split('.');let v=t.dataset.v;if(g==='home'){S.goal=+v;persist();render();return}UI[g][k]=v;render()},
+  spot:t=>t.classList.toggle('flip'),
+  rv:t=>t.classList.toggle('rv'),
+  star:t=>{const id=t.dataset.id;if(S.star[id])delete S.star[id];else S.star[id]=1;persist();checkAch();t.classList.toggle('on');t.textContent=S.star[id]?'★':'☆'},
+  starq:t=>{const id=P.q.itemId;if(S.star[id])delete S.star[id];else S.star[id]=1;persist();checkAch();t.textContent=(S.star[id]?'★':'☆')+' 즐겨찾기'},
+  openall:t=>{UI.openCat={};UI.openAll=t.dataset.v==='1';render()},
+  fcstart:()=>{
+    let pool=scopeItems(UI.fc.scope);if(!pool.length){toast('해당 범위에 카드가 없어요');return}
+    pool=UI.fc.weak?shuffle(pool).sort((a,b)=>lv(a.id)-lv(b.id)):shuffle(pool);
+    if(UI.fc.n!=='all')pool=pool.slice(0,+UI.fc.n);
+    FC.deck=pool.map(x=>x.id);FC.i=0;FC.flip=false;FC.know=0;FC.total=pool.length;FC.done=0;FC.active=true;UI.study.tab='flash';render();
+  },
+  fcend:()=>{FC.active=false;render()},
+  fcflip:()=>{FC.flip=!FC.flip;render()},
+  fcrate:t=>{
+    const v=+t.dataset.v,id=FC.deck[FC.i];S.seen[id]=1;
+    if(v===2){S.lv[id]=Math.min(5,lv(id)+2);FC.know++;FC.done++;S.fcn=(S.fcn||0)+1;FC.deck.splice(FC.i,1);addXP(3)}
+    else{if(v===0)S.lv[id]=0;const [x]=FC.deck.splice(FC.i,1);FC.deck.splice(Math.min(FC.deck.length,FC.i+(v===0?4:8)),0,x);}
+    bumpDay();persist();checkAch();FC.flip=false;if(FC.i>=FC.deck.length)FC.i=0;chrome();render();
+  },
+  startquiz:()=>startQuiz(),
+  daily:()=>startDaily(),quick:()=>quickMix(),quickwrong:()=>quickWrong(),
+  gsurv:()=>startRun({mode:'survival',tasks:[],scope:UI.games.scope,speed:UI.games.speed,rerun:ACT.gsurv}),
+  gatk:()=>startRun({mode:'attack',tasks:[],scope:UI.games.scope,sec:+UI.games.atk,rerun:ACT.gatk}),
+  gmatch:()=>startMatch(),
+  wrdel:t=>{delete S.wrong[t.dataset.id];persist();render()},
+  wrclear:()=>ask('오답 노트를 모두 비울까요?','비우기',()=>{S.wrong={};persist();render()}),
+  mok:()=>{const cb=ask.cb;closeModal();cb&&cb()},mclose:()=>closeModal(),
+  pquit:()=>{if(P&&P.finished||!P||P.mode==='match'&&!M.matched)return closePlay();ask('진행 중인 판을 그만둘까요?','그만하기',closePlay)},
+  pclose:()=>closePlay(),
+  again:()=>{const r=P&&P.cfg&&P.cfg.rerun;const m=P&&P.mode;closeModal();stopTimer();stopTimer2();if(m==='match'){clearInterval(openPlay.mt);startMatch()}else if(r)r()},
+  reviewwrong:()=>{
+    const ids=[...new Set(P.log.filter(l=>l.first&&!l.ok&&l.id!=null).map(l=>l.id))];closeModal();
+    if(!ids.length){closePlay();return}
+    startRun({mode:'quiz',tasks:ids.map(i=>mixTask(ITEMS[i],null,true)),retry:true,timer:'0',rerun:quickWrong});
+  },
+  pick:t=>pick(+t.dataset.i),
+  submit:()=>submitInput(),
+  hint:()=>{if(!P||P.locked)return;P.hinted=true;$('#hint').innerHTML=`힌트: ${esc(P.q.hint)}`;const a=$('#ain');a&&a.focus()},
+  override:()=>{if(!P||P.committed)return;P.q.exp=P.q.exp;commit(true,null);},
+  nextwrong:()=>{if(!P)return;if(!P.committed)commit(false);advance()},
+  next:()=>advance(),
+  ordpick:t=>{
+    if(!P||P.locked)return;const i=+t.dataset.i,at=P.seq.indexOf(i);
+    if(at>=0)P.seq.splice(at,1);else P.seq.push(i);
+    document.querySelectorAll('#ord button').forEach((b,j)=>{const p=P.seq.indexOf(j);b.classList.toggle('sel',p>=0);b.querySelector('.no').textContent=p>=0?p+1:''});
+    $('#ordgo').disabled=P.seq.length!==P.q.items.length;
+  },
+  ordreset:()=>{if(!P||P.locked)return;P.seq=[];document.querySelectorAll('#ord button').forEach(b=>{b.classList.remove('sel');b.querySelector('.no').textContent=''});$('#ordgo').disabled=true},
+  ordsubmit:()=>{
+    if(!P||P.locked||P.seq.length!==P.q.items.length)return;
+    const ok=P.seq.every((idx,pos)=>P.q.sorted[pos]===P.q.items[idx]);
+    P.locked=true;stopTimer2();commit(ok,null,true);
+  },
+  mflip:t=>mflip(+t.dataset.i),
+  equip:t=>{const id=t.dataset.id;if(!S.ach[id])return;S.title=(S.title===id?'':id);persist();render()},
+  pgset:t=>{UI.pg.from=+t.dataset.a;UI.pg.to=+t.dataset.b;render()},
+  dvoff:()=>{if(DEVSNAP!==null)devToggle()},
+  dvmax:()=>{if(DEVSNAP!==null){S.xp=1400;render()}},
+  dvall:()=>{if(DEVSNAP!==null){ITEMS.forEach(x=>{S.lv[x.id]=5;S.seen[x.id]=1});render()}},
+  dvzero:()=>{if(DEVSNAP!==null){S.lv={};render()}},
+  dvgoal:()=>{if(DEVSNAP!==null){const t=ds();S.day[t]=Math.max(S.day[t]||0,S.goal);render()}},
+  dvwr:()=>{if(DEVSNAP!==null){S.wrong={};render()}}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=ACT[t.dataset.act];if(f)f(t,e)});
+document.addEventListener('change',e=>{
+  if(DEVSNAP!==null&&/^dv[xnm]$/.test(e.target.id||'')){
+    const id=e.target.id,v=+e.target.value||0;
+    if(id==='dvm'){const n=Math.round(v/100*ITEMS.length);ITEMS.forEach((x,i)=>{if(i<n){S.lv[x.id]=5;S.seen[x.id]=1}else delete S.lv[x.id]})}
+    else S.xp=Math.max(0,Math.min(99999,Math.round(v)));
+    render();return;
+  }
+  const el=e.target.closest('[data-bind]');if(!el)return;
+  const [g,k]=el.dataset.bind.split('.');
+  if(g==='pg'){const v=+el.value;UI.pg[k]=v;if(UI.pg.from>UI.pg.to){if(k==='from')UI.pg.to=v;else UI.pg.from=v}render();return}
+  UI[g][k]=el.type==='checkbox'?el.checked:el.value;render();
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='stq'){UI.study.q=e.target.value;$('#stlist').innerHTML=listHTML()}
+  else if(DEVSNAP!==null&&e.target.id==='dvx'){S.xp=Math.max(0,+e.target.value||0);const n=$('#dvn');if(n)n.value=S.xp;chrome()}
+});
+document.addEventListener('toggle',e=>{
+  const d=e.target;if(!d.classList||!d.classList.contains('grp'))return;
+  const s=d.dataset.cat;UI.openCat=UI.openCat||{};UI.openCat[s]=d.open;
+  if(d.open){let ch=false;ITEMS.filter(x=>String(x.c)===s).forEach(x=>{if(!S.seen[x.id]){S.seen[x.id]=1;ch=true}});if(ch){persist();chrome()}}
+},true);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='ain'){e.preventDefault();submitInput();return}
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(!$('#modal').classList.contains('hidden'))return;
+  if(P&&!$('#play').classList.contains('hidden')&&P.mode!=='match'){
+    const q=P.q;
+    if(!P.locked&&q&&(q.kind==='mc'||q.kind==='ox')){
+      let i=-1;if(/^[1-6]$/.test(e.key))i=+e.key-1;else if(q.kind==='ox'){if(e.key==='o'||e.key==='O')i=0;if(e.key==='x'||e.key==='X')i=1}
+      if(i>=0&&i<q.opts.length){pick(i);return}
+    }
+    if((e.key==='Enter'||e.key===' ')&&$('#pfoot').querySelector('[data-act=next],[data-act=nextwrong]')){e.preventDefault();($('#pfoot').querySelector('[data-act=next]')||$('#pfoot').querySelector('[data-act=nextwrong]')).click()}
+    return;
+  }
+  if(UI.view==='study'&&UI.study.tab==='flash'&&FC.active){
+    if(e.key===' '){e.preventDefault();ACT.fcflip()}
+    else if(FC.flip&&/^[123]$/.test(e.key)){ACT.fcrate({dataset:{v:String(+e.key-1)}})}
+  }
+});
+
+/* ---------- 도전과제 · 칭호 ---------- */
+const catP=c=>()=>{const a=ITEMS.filter(x=>x.c===c);return [a.filter(x=>lv(x.id)>=3).length,a.length]};
+const ACH=[
+{id:'a1',g:'학습',n:'첫걸음',t:'새내기 사관',d:'문제를 1개 풀어 보세요',p:()=>[S.ans,1]},
+{id:'a2',g:'학습',n:'몸풀기',t:'워밍업 수험생',d:'문제 50개 풀기',p:()=>[S.ans,50]},
+{id:'a3',g:'학습',n:'문제 풀이꾼',t:'문제 은행',d:'문제 300개 풀기',p:()=>[S.ans,300]},
+{id:'a4',g:'학습',n:'천 문제',t:'천문(千問)의 달인',d:'문제 1,000개 풀기',p:()=>[S.ans,1000]},
+{id:'b1',g:'정답',n:'정답 100',t:'정답 수집가',d:'정답 100개 맞히기',p:()=>[S.ok,100]},
+{id:'b2',g:'정답',n:'정답 500',t:'정답왕',d:'정답 500개 맞히기',p:()=>[S.ok,500]},
+{id:'c1',g:'콤보',n:'연속 5',t:'콤보 입문자',d:'5문제 연속 정답',p:()=>[S.bestCombo,5]},
+{id:'c2',g:'콤보',n:'연속 15',t:'콤보 장인',d:'15문제 연속 정답',p:()=>[S.bestCombo,15]},
+{id:'c3',g:'콤보',n:'연속 30',t:'불꽃 손가락',d:'30문제 연속 정답',p:()=>[S.bestCombo,30]},
+{id:'d1',g:'꾸준함',n:'3일 연속',t:'꾸준함의 시작',d:'3일 연속 학습',p:()=>[S.sd,3]},
+{id:'d2',g:'꾸준함',n:'7일 연속',t:'작심칠일 돌파',d:'7일 연속 학습',p:()=>[S.sd,7]},
+{id:'d3',g:'꾸준함',n:'30일 연속',t:'개근상',d:'30일 연속 학습',p:()=>[S.sd,30]},
+{id:'d4',g:'꾸준함',n:'일일 도전',t:'일일 도전자',d:'오늘의 도전 3일 완료',p:()=>[Object.keys(S.daily).length,3]},
+{id:'d5',g:'꾸준함',n:'주간 챔피언',t:'주간 챔피언',d:'오늘의 도전 7일 완료',p:()=>[Object.keys(S.daily).length,7]},
+{id:'e1',g:'정복',n:'역사 새싹',t:'역사 새싹',d:'키워드 10개 정복(정복도 3 이상)',p:()=>[mastered(),10]},
+{id:'e2',g:'정복',n:'탐험가',t:'역사 탐험가',d:'키워드 50개 정복',p:()=>[mastered(),50]},
+{id:'e3',g:'정복',n:'박사 과정',t:'역사 박사',d:'키워드 100개 정복',p:()=>[mastered(),100]},
+{id:'e4',g:'정복',n:'전부 정복',t:'대한민국 역사 마스터',d:'모든 키워드 정복',p:()=>[mastered(),ITEMS.length]},
+{id:'e5',g:'정복',n:'인물 박사',t:'인물 박사',d:'인물 키워드 모두 정복',p:catP(1)},
+{id:'e6',g:'정복',n:'사건 해결사',t:'사건 해결사',d:'사건 키워드 모두 정복',p:catP(2)},
+{id:'e7',g:'정복',n:'조직 전문가',t:'단체 조직가',d:'단체 키워드 모두 정복',p:catP(3)},
+{id:'f1',g:'퀴즈',n:'무결점',t:'무결점 수험생',d:'10문제 이상 퀴즈를 한 번도 틀리지 않고 끝내기',p:()=>[S.perfect,1]},
+{id:'f2',g:'퀴즈',n:'완벽주의자',t:'완벽주의자',d:'무결점 퀴즈 5회',p:()=>[S.perfect,5]},
+{id:'f3',g:'퀴즈',n:'퀴즈 중독',t:'퀴즈 중독자',d:'퀴즈 10회 완료',p:()=>[S.qn,10]},
+{id:'f4',g:'퀴즈',n:'쪽수 탐험',t:'쪽수 탐정',d:'쪽수 범위 퀴즈 3회 완료',p:()=>[S.pgq,3]},
+{id:'f5',g:'퀴즈',n:'번개 두뇌',t:'초집중',d:'제한 시간 5초 이하 퀴즈에서 정답 20개',p:()=>[S.fast,20]},
+{id:'f6',g:'퀴즈',n:'오뚝이',t:'오뚝이',d:'오답노트에서 10개 졸업',p:()=>[S.cleared,10]},
+{id:'g1',g:'게임',n:'생존 신고',t:'생존자',d:'서바이벌 100점',p:()=>[S.bsurv,100]},
+{id:'g2',g:'게임',n:'불사조',t:'불사조',d:'서바이벌 300점',p:()=>[S.bsurv,300]},
+{id:'g3',g:'게임',n:'번개 손',t:'번개 손',d:'타임어택 15문제',p:()=>[S.batk,15]},
+{id:'g4',g:'게임',n:'초고속',t:'초고속 열차',d:'타임어택 30문제',p:()=>[S.batk,30]},
+{id:'g5',g:'게임',n:'기억력',t:'기억의 달인',d:'카드 짝 맞추기 완료',p:()=>[Object.keys(S.bmatch).length,1]},
+{id:'g6',g:'게임',n:'독심술',t:'독심술사',d:'짝 맞추기를 짝 수의 1.5배 이내 이동으로 완료',p:()=>[Object.entries(S.bmatch).some(([n,m])=>m<=n*1.5)?1:0,1]},
+{id:'h1',g:'기타',n:'카드 마스터',t:'카드 마스터',d:'플래시카드 “알아요” 50번',p:()=>[S.fcn,50]},
+{id:'h2',g:'기타',n:'책갈피',t:'책갈피 수집가',d:'즐겨찾기 10개',p:()=>[Object.keys(S.star).length,10]},
+{id:'h3',g:'기타',n:'올빼미',t:'야행성 학자',d:'새벽(0~5시)에 문제 20개 풀기',p:()=>[S.night,20]},
+{id:'h4',g:'기타',n:'탐구자',t:'탐구자',d:'레벨 4 달성',p:()=>[lvInfo().l,4]},
+{id:'h5',g:'기타',n:'만렙',t:'전설의 사관',d:'레벨 8(마스터) 달성',p:()=>[lvInfo().l,8]},
+/* 히든: 달성 전에는 목록에 나타나지 않음 */
+{id:'dev',g:'히든',h:1,n:'관리자 권한',t:'개발자',d:'숨겨진 문을 열었다',p:()=>[S.ach&&S.ach.dev?1:0,1]},
+{id:'x1',g:'히든',h:1,n:'삼경',t:'삼경(三更)의 학자',d:'새벽 3시에 문제를 풀었다',p:()=>[S.h3,1]},
+{id:'x2',g:'히든',h:1,n:'칠전팔기',t:'불굴의 의지',d:'7문제 연속으로 틀리고도 포기하지 않았다',p:()=>[S.bws,7]},
+{id:'x3',g:'히든',h:1,n:'무피해 생존',t:'무적의 생존자',d:'서바이벌에서 목숨을 잃지 않고 30문제 정답',p:()=>[S.flawless,1]},
+{id:'x4',g:'히든',h:1,n:'눈 깜짝할 새',t:'반사신경의 왕',d:'1.2초 안에 정답을 25번 맞혔다',p:()=>[S.blink,25]},
+{id:'x5',g:'히든',h:1,n:'변덕',t:'카멜레온',d:'테마를 10번 바꿨다',p:()=>[S.tg,10]},
+{id:'x6',g:'히든',h:1,n:'광복의 날',t:'8·15의 학도',d:'8월 15일에 문제를 풀었다',p:()=>[(S.md||{})['8-15']?1:0,1]},
+{id:'x7',g:'히든',h:1,n:'삼일절',t:'3·1의 학도',d:'3월 1일에 문제를 풀었다',p:()=>[(S.md||{})['3-1']?1:0,1]},
+{id:'x8',g:'히든',h:1,n:'사일구',t:'4·19의 학도',d:'4월 19일에 문제를 풀었다',p:()=>[(S.md||{})['4-19']?1:0,1]},
+{id:'x9',g:'히든',h:1,n:'정확도의 화신',t:'정확도의 화신',d:'200문제 이상 풀고 정답률 90% 이상',p:()=>[S.ans>=200&&S.ok/S.ans>=0.9?1:0,1]},
+{id:'xa',g:'히든',h:1,n:'만능 수험생',t:'만능 수험생',d:'모든 문제 유형을 한 번씩 풀었다',p:()=>[Object.keys(S.ty||{}).length,Object.keys(TY).length]},
+{id:'xb',g:'히든',h:1,n:'극한 집중',t:'찰나의 지배자',d:'3.5초 제한으로 10문제 이상을 틀리지 않고 클리어',p:()=>[S.ultra,1]}
+];
+const achProg=a=>{const r=a.p();if(S.ach&&S.ach[a.id])return [r[1],r[1]];return [Math.min(r[0]||0,r[1]),r[1]]};
+const titleOf=id=>{const a=ACH.find(x=>x.id===id);return a&&S.ach[id]?a.t:''};
+const titleChip=()=>{const t=titleOf(S.title);return t?`<span class="pill ttl">${esc(t)}</span>`:''};
+let atT;
+function showAch(got){
+  let el=document.getElementById('atoast');
+  if(!el){el=document.createElement('div');el.id='atoast';el.className='atoast';document.body.appendChild(el)}
+  const shown=got.slice(0,3).map(a=>`<b>${a.h?'히든 ':''}도전과제 달성 · ${esc(a.n)}</b><small>칭호 「${esc(a.t)}」 획득</small>`).join('');
+  el.innerHTML=shown+(got.length>3?`<small>외 ${got.length-3}개 달성</small>`:'');
+  el.classList.add('show');clearTimeout(atT);atT=setTimeout(()=>el.classList.remove('show'),3800);
+}
+function checkAch(){
+  S.ach=S.ach||{};const got=[];
+  ACH.forEach(a=>{if(S.ach[a.id])return;const [c,g]=a.p();if((c||0)>=g){S.ach[a.id]=Date.now();got.push(a)}});
+  if(!got.length)return;
+  persist();showAch(got);
+  if(UI.view==='prof'&&$('#play').classList.contains('hidden'))render();
+}
+function rProfile(){
+  const L=lvInfo(),m=mastered(),tot=ITEMS.length,acc=S.ans?Math.round(S.ok/S.ans*100):0;
+  const got=ACH.filter(a=>S.ach[a.id]).length,vis=ACH.filter(a=>!a.h||S.ach[a.id]).length,f=UI.prof.f,t=titleOf(S.title);
+  const groups={};
+  ACH.forEach(a=>{const un=!!S.ach[a.id];if(a.h&&!un)return;if((f==='got'&&!un)||(f==='lock'&&un))return;(groups[a.g]=groups[a.g]||[]).push(a)});
+  let h=`<div class="vh"><h1>프로필</h1><p>도전과제를 달성해 칭호를 모으고, 원하는 칭호를 장착해 보세요.</p></div>
+  <div class="card profc"><div class="avatar">史</div><div class="grow"><div class="ptitle ${t?'':'none'}">${t?esc(t):'장착한 칭호 없음'}</div>
+    <div style="font-size:13px;color:var(--ink2);margin:3px 0 8px">Lv.${L.l} ${L.n} · ${S.xp} XP</div><div class="bar"><i style="width:${L.pct}%"></i></div></div></div>
+  <div class="stats4" style="margin-top:12px">
+    <div class="stat"><b>${got}<small> / ${vis}</small></b><small>달성한 도전과제</small></div>
+    <div class="stat"><b>${m}<small> / ${tot}</small></b><small>정복한 키워드</small></div>
+    <div class="stat"><b>${S.ans}</b><small>푼 문제 · 정답률 ${acc}%</small></div>
+    <div class="stat"><b>${S.bestCombo}</b><small>최고 연속 정답</small></div>
+  </div>
+  <div class="ctl" style="margin-top:18px">${seg('prof.f',[['all','전체'],['got','달성'],['lock','미달성']],f)}${S.title?'<button class="btn sm" data-act="equip" data-id="'+S.title+'">칭호 해제</button>':''}</div>`;
+  const keys=Object.keys(groups);
+  if(!keys.length)return h+`<div class="empty"><b>표시할 도전과제가 없어요</b>필터를 바꿔 보세요.</div>`;
+  keys.forEach(g=>{
+    h+=`<div class="sec">${esc(g)}</div><div class="grid2">`+groups[g].map(a=>{
+      const un=!!S.ach[a.id],[c,gl]=achProg(a),pct=Math.round(c/gl*100),on=S.title===a.id;
+      return `<article class="ach ${un?'un':''}"><div class="ah"><b>${esc(a.n)}</b>${a.h?'<span class="tag re">히든</span>':''}${un?'<span class="tag c2">달성</span>':''}</div><p>${esc(a.d)}</p>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="am"><span>${c}/${gl}</span><span class="grow">칭호 「${un?esc(a.t):'???'}」</span>${un?`<button class="btn sm ${on?'pri':''}" data-act="equip" data-id="${a.id}">${on?'장착 중':'장착'}</button>`:''}</div></article>`}).join('')+`</div>`;
+  });
+  return h;
+}
+/* 저장 데이터 정리: 키워드 목록이 바뀌어 번호가 달라진 옛 기록은 한 번 초기화, 없는 번호는 제거 */
+(function(){
+  let ch=false;
+  if(S.dv!==2){S.lv={};S.seen={};S.star={};S.wrong={};S.dv=2;ch=true}
+  ['lv','seen','star','wrong'].forEach(k=>{if(!S[k]||typeof S[k]!=='object'){S[k]={};ch=true}Object.keys(S[k]).forEach(i=>{if(!ITEMS[+i]){delete S[k][i];ch=true}})});
+  if(ch)persist();
+})();
+checkAch();
+/* ---------- 로고 연속 터치 ---------- */
+function devPanel(){
+  const m=mastered(),tot=ITEMS.length,L=lvInfo();
+  return `<div class="card dvp">
+   <div class="row" style="justify-content:space-between"><b>개발자 모드</b><button class="btn sm" data-act="dvoff">종료 · 일반 모드 복귀</button></div>
+   <small style="color:var(--ink3)">여기서 바꾼 값은 저장되지 않아요. 로고를 7번 다시 누르거나 종료를 누르면 원래 상태로 돌아가요.</small>
+   <span class="lab" style="margin-top:10px">경험치 · Lv.${L.l} ${L.n}</span>
+   <div class="row" style="flex-wrap:nowrap"><input type="range" id="dvx" min="0" max="3000" step="10" value="${Math.min(S.xp,3000)}" style="flex:1;accent-color:var(--red)"><input type="number" id="dvn" class="inp" style="width:100px" min="0" max="99999" value="${S.xp}" inputmode="numeric"></div>
+   <span class="lab" style="margin-top:10px">정복도 · ${m}/${tot}</span>
+   <input type="range" id="dvm" min="0" max="100" value="${Math.round(m/tot*100)}" style="width:100%;accent-color:var(--red)">
+   <div class="row" style="margin-top:10px"><button class="btn sm" data-act="dvmax">만렙(1400 XP)</button><button class="btn sm" data-act="dvall">전체 정복</button><button class="btn sm" data-act="dvzero">정복 초기화</button><button class="btn sm" data-act="dvgoal">오늘 목표 달성</button><button class="btn sm" data-act="dvwr">오답 비우기</button></div></div>`;
+}
+function devToggle(){
+  if(DEVSNAP===null){
+    let firstDev=false;S.ach=S.ach||{};if(!S.ach.dev){S.ach.dev=Date.now();persist();firstDev=true}
+    DEVSNAP=JSON.stringify(S);
+    S.xp=1400;ITEMS.forEach(x=>{S.lv[x.id]=5;S.seen[x.id]=1});ACH.forEach(a=>{if(!a.h)S.ach[a.id]=S.ach[a.id]||Date.now()});
+    document.documentElement.setAttribute('data-cyber','1');
+    UI.view='home';FC.active=false;render();window.scrollTo(0,0);toast('개발자 모드 켜짐');if(firstDev)showAch([ACH.find(a=>a.id==='dev')]);
+  }else{
+    const snap=JSON.parse(DEVSNAP),th=S.theme;DEVSNAP=null;
+    Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,snap,{theme:th});document.documentElement.removeAttribute('data-cyber');
+    persist();render();toast('일반 모드로 돌아왔어요');
+  }
+  try{if(navigator.vibrate)navigator.vibrate(40)}catch(e){}
+}
+let tapN=0,tapT=0;
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.seal')){tapN=0;return}
+  const n=Date.now();tapN=(n-tapT<1500)?tapN+1:1;tapT=n;
+  if(tapN>=7){tapN=0;devToggle()}
+});
+
+applyTheme();render();
+</script>
+</body>
+</html>
